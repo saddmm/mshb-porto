@@ -12,7 +12,7 @@ export const enText: SiteText = {
   nav: {
     about: 'About',
     experience: 'Experience',
-    caseStudies: 'Case Studies',
+    caseStudies: 'Projects',
     skills: 'Skills',
     contact: 'Contact',
     hireMe: 'HIRE ME ↗',
@@ -23,7 +23,7 @@ export const enText: SiteText = {
     switchLangAria: 'Switch to Indonesian language',
   },
   hero: {
-    statement: 'ENGINEERING BEYOND THE INTERFACE.',
+    statement: 'BACKEND & SYSTEMS ENGINEER.',
     summary: 'Designs and builds unified Go middleware bridging multi-brand IoT hardware with enterprise cloud services via NATS JetStream. Implements multi-process desktop runtimes and high-throughput REST/GraphQL backends with zero tolerance for data drift.',
     btnExplore: 'EXPLORE SELECTED WORK ↓',
     btnContact: 'GET IN TOUCH →',
@@ -85,7 +85,7 @@ export const enText: SiteText = {
   },
   caseStudies: {
     sectionNum: '03',
-    sectionTitle: 'SELECTED CASE STUDIES',
+    sectionTitle: 'SELECTED PROJECTS',
     labels: {
       problem: '01 // Problem & Context',
       approach: '02 // Engineering Approach',

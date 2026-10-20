@@ -19,7 +19,7 @@ html {
   background: var(--bg, var(--ink));
   color: var(--fg, var(--paper));
   -webkit-text-size-adjust: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 
@@ -28,7 +28,7 @@ body {
   line-height: 1.6;
   background: var(--bg, var(--ink));
   color: var(--fg, var(--paper));
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 
