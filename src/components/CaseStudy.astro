@@ -1,0 +1,333 @@
+---
+import type { CaseStudyShared, CaseStudyText } from '@data/types';
+import ArchDiagram from './ArchDiagram.astro';
+
+interface Props {
+  study: CaseStudyShared;
+  studyText: CaseStudyText;
+  surface?: 'dark' | 'mid' | 'deep';
+  labels: {
+    problem: string;
+    approach: string;
+    architecture: string;
+    implementation: string;
+    stack: string;
+    repoLink: string;
+    liveLink: string;
+    inferredNote: string;
+  };
+}
+
+const { study, studyText, surface = 'dark', labels } = Astro.props;
+const inverted = surface === 'deep';
+---
+
+<article
+  class:list={['cs-block', `layout-${study.layout}`]}
+  data-surface={surface}
+  data-reveal
+>
+  <div class="cs-container">
+
+    <!-- Header -->
+    <header class="cs-header">
+      <div class="cs-top mono">
+        <span class="cs-num">{study.num}</span>
+        <span class="cs-cat">{study.category}</span>
+        <span class="cs-year">{study.year}</span>
+        <div class="cs-links">
+          {study.repoUrl && (
+            <a href={study.repoUrl} target="_blank" rel="noopener noreferrer"
+               class="btn btn-outline cs-link-btn">
+              {labels.repoLink} ↗
+            </a>
+          )}
+          {(study as any).liveUrl && (
+            <a href={(study as any).liveUrl} target="_blank" rel="noopener noreferrer"
+               class="btn btn-outline cs-link-btn">
+              {labels.liveLink} ↗
+            </a>
+          )}
+        </div>
+      </div>
+      <h3 class="cs-name">{study.name}</h3>
+    </header>
+
+    <!-- SPLIT layout -->
+    {study.layout === 'split' && (
+      <div class="split-grid">
+        <div class="split-aside">
+          <div class="big-index mono" aria-hidden="true">{study.num}</div>
+          <div class="stack-panel mono">
+            <div class="panel-head">{labels.stack}</div>
+            <ul class="tag-list">
+              {study.stack.map(s => <li class="tag">{s}</li>)}
+            </ul>
+          </div>
+        </div>
+        <div class="split-main">
+          <div class="prose-block">
+            <h4 class="prose-label mono">{labels.problem}</h4>
+            <p class="prose-text">{studyText.problemContext}</p>
+          </div>
+          <div class="prose-block">
+            <h4 class="prose-label mono">{labels.approach}</h4>
+            <p class="prose-text">{studyText.engineeringApproach}</p>
+          </div>
+          <div class="prose-block">
+            <h4 class="prose-label mono">{labels.architecture}</h4>
+            <ArchDiagram diagram={study.diagram} />
+          </div>
+          <div class="prose-block">
+            <h4 class="prose-label mono">{labels.implementation}</h4>
+            <ul class="impl-list">
+              {studyText.keyImplementation.map((item, i) => (
+                <li class="impl-item">
+                  <span class="impl-idx mono" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    )}
+
+    <!-- WIDE layout -->
+    {study.layout === 'wide' && (
+      <div class="wide-layout">
+        <div class="wide-diagram">
+          <h4 class="prose-label mono">{labels.architecture}</h4>
+          <ArchDiagram diagram={study.diagram} />
+        </div>
+        <div class="wide-cols">
+          <div class="wide-col">
+            <div class="prose-block">
+              <h4 class="prose-label mono">{labels.problem}</h4>
+              <p class="prose-text">{studyText.problemContext}</p>
+            </div>
+            <div class="prose-block">
+              <h4 class="prose-label mono">{labels.approach}</h4>
+              <p class="prose-text">{studyText.engineeringApproach}</p>
+            </div>
+          </div>
+          <div class="wide-col">
+            <div class="prose-block">
+              <h4 class="prose-label mono">{labels.implementation}</h4>
+              <ul class="impl-list">
+                {studyText.keyImplementation.map((item, i) => (
+                  <li class="impl-item">
+                    <span class="impl-idx mono" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="stack-panel mono">
+              <div class="panel-head">{labels.stack}</div>
+              <ul class="tag-list">
+                {study.stack.map(s => <li class="tag">{s}</li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+
+    <!-- INVERTED layout -->
+    {study.layout === 'inverted' && (
+      <div class="inv-grid">
+        <div class="inv-text">
+          <div class="prose-block">
+            <h4 class="prose-label mono">{labels.problem}</h4>
+            <p class="prose-text">{studyText.problemContext}</p>
+          </div>
+          <div class="prose-block">
+            <h4 class="prose-label mono">{labels.approach}</h4>
+            <p class="prose-text">{studyText.engineeringApproach}</p>
+          </div>
+          <div class="prose-block">
+            <h4 class="prose-label mono">{labels.implementation}</h4>
+            <ul class="impl-list">
+              {studyText.keyImplementation.map((item, i) => (
+                <li class="impl-item">
+                  <span class="impl-idx mono" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="stack-panel mono">
+            <div class="panel-head">{labels.stack}</div>
+            <ul class="tag-list">
+              {study.stack.map(s => <li class="tag">{s}</li>)}
+            </ul>
+          </div>
+        </div>
+        <div class="inv-diagram">
+          <h4 class="prose-label mono">{labels.architecture}</h4>
+          <ArchDiagram diagram={study.diagram} inverted={inverted} />
+        </div>
+      </div>
+    )}
+
+  </div>
+</article>
+
+<style>
+  .cs-block {
+    border-bottom: 1px solid var(--line);
+    padding: clamp(3rem, 6vw, 5.5rem) 0;
+  }
+
+  .cs-container {
+    max-width: var(--grid-max);
+    margin: 0 auto;
+    padding: 0 var(--grid-pad);
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  /* Header */
+  .cs-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cs-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    font-size: 0.7rem;
+  }
+
+  .cs-num  { font-weight: 800; color: var(--vermilion); letter-spacing: 0.06em; font-size: 0.85rem; }
+  .cs-cat  { color: var(--fg-muted); }
+  .cs-year { margin-left: auto; color: var(--fg-muted); font-weight: 600; }
+  .cs-links { display: flex; gap: 0.5rem; }
+
+  .cs-link-btn { min-height: 30px; padding: 0 0.6rem; font-size: 0.68rem; }
+
+  .cs-name {
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    line-height: 1.02;
+    margin: 0;
+    letter-spacing: -0.03em;
+    color: var(--fg);
+  }
+
+  /* Prose */
+  .prose-block { display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+  .prose-label { font-size: 0.68rem; font-weight: 700; color: var(--fg-muted); letter-spacing: 0.08em; margin: 0; }
+  .prose-text  { font-size: 1.02rem; line-height: 1.65; color: var(--fg); min-width: 0; }
+
+  /* Impl list */
+  .impl-list { list-style: none; display: flex; flex-direction: column; }
+
+  .impl-item {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 0.5rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--fg);
+    min-width: 0;
+    transition: background var(--t-hover), padding-left var(--t-hover);
+  }
+  .impl-item:last-child { border-bottom: none; }
+  @media (hover: hover) {
+    .impl-item:hover { background: var(--bg-lift); padding-left: 0.35rem; }
+  }
+
+  .impl-idx { font-size: 0.63rem; color: var(--vermilion); font-weight: 700; padding-top: 0.25rem; }
+
+  /* Stack panel */
+  .stack-panel { border: 1px solid var(--line); background: var(--bg-panel); }
+
+  .panel-head {
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-head);
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--fg);
+    letter-spacing: 0.06em;
+  }
+
+  .tag-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.8rem 1rem;
+  }
+
+  .tag {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--line);
+    background: var(--bg-lift);
+    color: var(--fg);
+    font-size: 0.7rem;
+    font-weight: 500;
+    cursor: default;
+    transition: background var(--t-hover), color var(--t-hover), border-color var(--t-hover);
+  }
+  @media (hover: hover) {
+    .tag:hover { background: var(--vermilion); color: var(--ink); border-color: var(--vermilion); }
+  }
+
+  /* Big index */
+  .big-index {
+    font-size: 8rem;
+    line-height: 0.85;
+    font-weight: 900;
+    color: var(--vermilion);
+    opacity: 0.18;
+    user-select: none;
+    letter-spacing: -0.05em;
+  }
+
+  /* SPLIT */
+  .split-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 4vw, 4.5rem);
+  }
+  .split-aside { display: flex; flex-direction: column; gap: 2rem; min-width: 0; }
+  .split-main  { display: flex; flex-direction: column; gap: 2.5rem; min-width: 0; }
+
+  /* WIDE */
+  .wide-layout { display: flex; flex-direction: column; gap: 3rem; }
+  .wide-diagram { display: flex; flex-direction: column; gap: 0.75rem; }
+  .wide-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+  .wide-col { display: flex; flex-direction: column; gap: 2.5rem; min-width: 0; }
+
+  /* INVERTED */
+  .inv-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .inv-text    { display: flex; flex-direction: column; gap: 2.5rem; min-width: 0; }
+  .inv-diagram { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+
+  @media (max-width: 768px) {
+    .split-grid  { grid-template-columns: 1fr; }
+    .split-aside { display: none; }
+    .wide-cols   { grid-template-columns: 1fr; }
+    .inv-grid    { grid-template-columns: 1fr; }
+    .inv-diagram { order: -1; }
+  }
+</style>

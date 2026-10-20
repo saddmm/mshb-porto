@@ -1,0 +1,202 @@
+---
+import type { SiteText, SharedData } from '@data/types';
+
+interface Props {
+  text: SiteText;
+  shared: SharedData;
+}
+
+const { text, shared } = Astro.props;
+---
+
+<section id="experience" class="exp-section" data-surface="dark" aria-labelledby="exp-title">
+  <div class="exp-container">
+
+    <div class="section-label mono">
+      <span class="label-num">{text.experience.sectionNum} //</span>
+      <h2 id="exp-title" class="label-text">{text.experience.sectionTitle}</h2>
+    </div>
+
+    <div class="log-stack">
+      {shared.experiences.map((exp) => {
+        const entryText = text.experience.entries[exp.id];
+        return (
+          <article class="log-entry" data-reveal>
+
+            <div class="meta-strip mono">
+              <div class="meta-id">
+                <span class="meta-badge">{exp.id}</span>
+              </div>
+              <div class="meta-cells">
+                <div class="meta-cell">
+                  <span class="cell-label">{text.experience.tableHeaders.period}</span>
+                  <span class="cell-val">{exp.period}</span>
+                </div>
+                <div class="meta-cell">
+                  <span class="cell-label">{text.experience.tableHeaders.entity}</span>
+                  <span class="cell-val company">{exp.company}</span>
+                </div>
+                <div class="meta-cell">
+                  <span class="cell-label">{text.experience.tableHeaders.role}</span>
+                  <span class="cell-val">{exp.role}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cat-bar mono">
+              <span class="cat-key">{text.experience.tableHeaders.category}</span>
+              <span class="cat-sep" aria-hidden="true">//</span>
+              <span class="cat-val">{exp.systemCategory}</span>
+            </div>
+
+            <div class="contributions">
+              <div class="contrib-head mono">{text.experience.tableHeaders.contributions}</div>
+              <ul class="spec-list">
+                {entryText?.contributions.map((item, i) => (
+                  <li class="spec-item">
+                    <span class="spec-idx mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                    <span class="spec-text">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+          </article>
+        );
+      })}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .exp-section { border-bottom: 1px solid var(--line); }
+
+  .exp-container {
+    max-width: var(--grid-max);
+    margin: 0 auto;
+    padding: clamp(3rem, 5vw, 5.5rem) var(--grid-pad);
+  }
+
+  .section-label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-bottom: 3rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .label-num  { color: var(--vermilion); font-weight: 700; font-size: 0.82rem; }
+  .label-text { font-size: 1.1rem; color: var(--fg); margin: 0; }
+
+  .log-stack { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  /* Entry — border shift only, no hard shadow */
+  .log-entry {
+    border: 1px solid var(--line);
+    background: var(--bg-panel);
+    cursor: default;
+    transition: border-color var(--t-hover);
+  }
+  @media (hover: hover) {
+    .log-entry:hover { border-color: var(--fg-muted); }
+  }
+
+  /* Meta strip */
+  .meta-strip {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .meta-id {
+    display: flex;
+    align-items: center;
+    padding: 0 1.25rem;
+    background: var(--vermilion);
+    flex-shrink: 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .meta-badge {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .meta-cells { display: flex; flex: 1; flex-wrap: wrap; }
+
+  .meta-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    padding: 0.6rem 1rem;
+    border-right: 1px solid var(--line);
+    min-width: 120px;
+    background: var(--bg-head);
+  }
+  .meta-cell:last-child { border-right: none; }
+
+  .cell-label {
+    font-size: 0.58rem;
+    color: var(--fg-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .cell-val { font-size: 0.78rem; color: var(--fg); font-weight: 500; }
+  .cell-val.company { font-weight: 800; font-size: 0.84rem; }
+
+  /* Category bar */
+  .cat-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-lift);
+    font-size: 0.72rem;
+  }
+  .cat-key { color: var(--fg-muted); font-weight: 600; flex-shrink: 0; }
+  .cat-sep { opacity: 0.3; }
+  .cat-val { color: var(--fg); font-weight: 600; }
+
+  /* Contributions */
+  .contributions { padding: 1.5rem 1.25rem; }
+
+  .contrib-head {
+    font-size: 0.64rem;
+    color: var(--fg-muted);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+  }
+
+  .spec-list { list-style: none; display: flex; flex-direction: column; }
+
+  .spec-item {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 0.5rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+    transition: background var(--t-hover), padding-left var(--t-hover);
+  }
+  .spec-item:last-child { border-bottom: none; }
+  @media (hover: hover) {
+    .spec-item:hover { background: var(--bg-lift); padding-left: 0.5rem; }
+  }
+
+  .spec-idx  { font-size: 0.63rem; color: var(--vermilion); font-weight: 700; padding-top: 0.2rem; }
+  .spec-text { font-size: 0.97rem; line-height: 1.62; color: var(--fg); }
+
+  @media (max-width: 768px) {
+    .meta-strip  { flex-direction: column; }
+    .meta-id     { padding: 0.5rem 1rem; border-right: none; border-bottom: 1px solid var(--line); }
+    .meta-cells  { flex-direction: column; }
+    .meta-cell   { border-right: none; border-bottom: 1px solid var(--line); }
+    .meta-cell:last-child { border-bottom: none; }
+  }
+</style>

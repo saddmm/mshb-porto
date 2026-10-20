@@ -1,0 +1,275 @@
+---
+import type { Locale, SiteText, SharedData } from '@data/types';
+import LangSwitch from './LangSwitch.astro';
+
+interface Props {
+  locale: Locale;
+  text: SiteText;
+  shared: SharedData;
+}
+
+const { locale, text, shared } = Astro.props;
+
+const navItems = [
+  { num: '01', id: 'about',        label: text.nav.about },
+  { num: '02', id: 'experience',   label: text.nav.experience },
+  { num: '03', id: 'case-studies', label: text.nav.caseStudies },
+  { num: '04', id: 'skills',       label: text.nav.skills },
+  { num: '05', id: 'contact',      label: text.nav.contact },
+];
+---
+
+<header class="site-header" data-surface="dark" role="banner">
+  <div class="nav-bar">
+    <a href="#hero" class="brand" aria-label={`${shared.person.fullName} – back to top`}>
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-text">{shared.person.monogram}</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <ul class="nav-list" role="list">
+        {navItems.map((item) => (
+          <li>
+            <a href={`#${item.id}`} class="nav-link" data-nav-link>
+              <span class="nav-num mono">{item.num}</span>
+              <span class="nav-label">{item.label}</span>
+              <span class="nav-underline" aria-hidden="true"></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <LangSwitch currentLocale={locale} />
+
+      {shared.person.cvUrl ? (
+        <a href={shared.person.cvUrl} target="_blank" rel="noopener noreferrer"
+           class="btn btn-outline nav-btn">
+          {text.nav.cv}
+        </a>
+      ) : (
+        <span class="btn btn-outline nav-btn" aria-disabled="true">{text.nav.cvUnavailable}</span>
+      )}
+
+      <a href={`mailto:${shared.person.email}`} class="btn btn-solid nav-btn">
+        {text.nav.hireMe}
+      </a>
+
+      <button type="button" class="hamburger" aria-expanded="false"
+              aria-controls="nav-drawer" aria-label="Open navigation menu"
+              data-nav-toggle>
+        <span class="ham-bar"></span>
+        <span class="ham-bar"></span>
+        <span class="ham-bar"></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="nav-drawer" class="mobile-drawer" aria-hidden="true" data-nav-drawer>
+    <nav aria-label="Mobile navigation">
+      <ul class="drawer-list" role="list">
+        {navItems.map((item) => (
+          <li class="drawer-item">
+            <a href={`#${item.id}`} class="drawer-link">
+              <span class="drawer-num mono">{item.num} //</span>
+              <span class="drawer-label">{item.label.toUpperCase()}</span>
+              <span class="drawer-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+        <li class="drawer-cta">
+          <a href={`mailto:${shared.person.email}`} class="btn btn-solid drawer-action">
+            {text.nav.hireMe}
+          </a>
+          {shared.person.cvUrl ? (
+            <a href={shared.person.cvUrl} target="_blank" rel="noopener noreferrer"
+               class="btn btn-outline drawer-action">
+              {text.nav.cv}
+            </a>
+          ) : (
+            <span class="btn btn-outline drawer-action" aria-disabled="true">
+              {text.nav.cvUnavailable}
+            </span>
+          )}
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-bar {
+    max-width: var(--grid-max);
+    margin: 0 auto;
+    height: 62px;
+    padding: 0 var(--grid-pad);
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  /* Brand */
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.3rem;
+    letter-spacing: -0.03em;
+    color: var(--fg);
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: opacity var(--t-hover);
+  }
+  @media (hover: hover) { .brand:hover { opacity: 0.6; } }
+
+  .brand-dot {
+    width: 9px; height: 9px;
+    background: var(--vermilion);
+    flex-shrink: 0;
+  }
+
+  /* Desktop nav */
+  .desktop-nav { flex: 1; display: flex; justify-content: center; }
+  .nav-list {
+    display: flex;
+    list-style: none;
+    gap: clamp(0.75rem, 2vw, 2rem);
+    align-items: center;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    padding: 0.4rem 0;
+    position: relative;
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .nav-num {
+    color: var(--fg-muted);
+    font-size: 0.68rem;
+    transition: color var(--t-hover);
+  }
+
+  .nav-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: -0.01em;
+    transition: color var(--t-hover);
+  }
+
+  .nav-underline {
+    position: absolute;
+    bottom: -1px;
+    left: 0; right: 100%;
+    height: 2px;
+    background: var(--vermilion);
+    transition: right var(--t-slow);
+  }
+
+  @media (hover: hover) {
+    .nav-link:hover .nav-underline { right: 0; }
+    .nav-link:hover .nav-num       { color: var(--vermilion); }
+  }
+  .nav-link:focus-visible .nav-underline { right: 0; }
+  .nav-link.is-active .nav-underline     { right: 0; }
+
+  /* Actions */
+  .nav-actions { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
+  .nav-btn { min-height: 36px; padding: 0 0.8rem; font-size: 0.72rem; }
+
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    min-width: 44px; min-height: 44px;
+    background: transparent;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    padding: 0;
+    transition: background var(--t-hover), border-color var(--t-hover);
+  }
+  @media (hover: hover) {
+    .hamburger:hover { background: var(--bg-lift); border-color: var(--fg); }
+  }
+
+  .ham-bar {
+    width: 18px; height: 2px;
+    background: var(--fg);
+    transition: transform var(--t-hover), opacity var(--t-hover);
+  }
+  .hamburger[aria-expanded="true"] .ham-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger[aria-expanded="true"] .ham-bar:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger[aria-expanded="true"] .ham-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Mobile drawer */
+  .mobile-drawer {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  }
+  .mobile-drawer.is-open { display: block; }
+
+  .drawer-list { list-style: none; }
+  .drawer-item { border-bottom: 1px solid var(--line); }
+
+  .drawer-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.1rem 1.5rem;
+    min-height: 52px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--fg);
+    text-decoration: none;
+    transition: background var(--t-hover), padding-left var(--t-hover);
+  }
+  @media (hover: hover) {
+    .drawer-link:hover { background: var(--bg-lift); padding-left: 2rem; }
+    .drawer-link:hover .drawer-arrow { transform: translateX(4px); }
+  }
+
+  .drawer-num   { font-size: 0.72rem; color: var(--fg-muted); }
+  .drawer-label { flex: 1; }
+  .drawer-arrow {
+    color: var(--vermilion);
+    transition: transform var(--t-hover);
+  }
+
+  .drawer-cta {
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background: var(--bg-lift);
+    border-bottom: none;
+  }
+  .drawer-action { width: 100%; min-height: 48px; font-size: 0.85rem; }
+
+  @media (max-width: 960px) {
+    .desktop-nav { display: none; }
+    .nav-btn     { display: none; }
+    .hamburger   { display: flex; }
+  }
+</style>

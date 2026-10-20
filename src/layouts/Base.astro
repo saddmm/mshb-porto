@@ -1,0 +1,132 @@
+---
+import type { Locale, SiteText, SharedData } from '@data/types';
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+interface Props {
+  locale: Locale;
+  text: SiteText;
+  shared: SharedData;
+}
+
+const { locale, text, shared } = Astro.props;
+const siteUrl = 'https://saddmm.github.io';
+const canonicalUrl = locale === 'id' ? `${siteUrl}/id/` : `${siteUrl}/`;
+const enUrl = `${siteUrl}/`;
+const idUrl = `${siteUrl}/id/`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: shared.person.fullName,
+  jobTitle: shared.person.rolePrimary,
+  email: `mailto:${shared.person.email}`,
+  url: siteUrl,
+  sameAs: [
+    shared.person.githubUrl,
+    shared.person.linkedinUrl,
+  ],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: shared.person.city,
+    addressCountry: shared.person.country,
+  },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: shared.education.institution,
+  },
+};
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{text.meta.title}</title>
+    <meta name="description" content={text.meta.description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Hreflang Tags -->
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="id" href={idUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={text.meta.title} />
+    <meta property="og:description" content={text.meta.description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={locale === 'id' ? 'id_ID' : 'en_US'} />
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Inline script to mark JS capability -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">
+      {locale === 'id' ? 'Loncat ke konten utama' : 'Skip to main content'}
+    </a>
+
+    <!-- Accessibility live region for copy and announcements -->
+    <div id="copy-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <slot />
+
+    <script>
+      import { initNav } from '@scripts/nav';
+      import { initScrollSpy } from '@scripts/scrollspy';
+      import { initReveal } from '@scripts/reveal';
+      import { initClock } from '@scripts/clock';
+      import { initCopy } from '@scripts/copy';
+      import { initLangSwitch } from '@scripts/langswitch';
+
+      initNav();
+      initScrollSpy();
+      initReveal();
+      initClock();
+      initCopy();
+      initLangSwitch();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  /* Progressive reveal styles enabled only when JS is active */
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 300ms cubic-bezier(0.16, 1, 0.3, 1),
+                transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html.js [data-reveal].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.js [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+import type { Locale } from '@data/types';
+
+interface Props {
+  currentLocale: Locale;
+}
+
+const { currentLocale } = Astro.props;
+---
+
+<div class="lang-switch" role="navigation" aria-label="Language selection">
+  <a
+    href="/"
+    class:list={['btn mono lang-btn', currentLocale === 'en' ? 'btn-solid' : 'btn-outline']}
+    hreflang="en"
+    lang="en"
+    aria-label="Switch to English"
+    aria-current={currentLocale === 'en' ? 'page' : undefined}
+    data-lang-switch
+  >EN</a>
+  <a
+    href="/id/"
+    class:list={['btn mono lang-btn', currentLocale === 'id' ? 'btn-solid' : 'btn-outline']}
+    hreflang="id"
+    lang="id"
+    aria-label="Ganti ke Bahasa Indonesia"
+    aria-current={currentLocale === 'id' ? 'page' : undefined}
+    data-lang-switch
+  >ID</a>
+</div>
+
+<style>
+  .lang-switch {
+    display: inline-flex;
+    align-items: stretch;
+    gap: 0.4rem;
+  }
+
+  .lang-btn {
+    min-height: 36px;
+    min-width: 42px;
+    padding: 0 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  /* Active — vermilion fill, same hard shadow, no interaction */
+  .lang-btn.btn-solid {
+    background: var(--vermilion);
+    color: var(--ink);
+    box-shadow: 3px 3px 0 var(--fg-muted);
+    cursor: default;
+    pointer-events: none;
+  }
+</style>

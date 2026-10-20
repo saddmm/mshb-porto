@@ -1,0 +1,187 @@
+---
+import type { SiteText, SharedData } from '@data/types';
+
+interface Props {
+  text: SiteText;
+  shared: SharedData;
+}
+
+const { text, shared } = Astro.props;
+---
+
+<section id="about" class="about-section" data-surface="mid" aria-labelledby="about-title">
+  <div class="about-container">
+
+    <div class="section-label mono">
+      <span class="label-num">{text.about.sectionNum} //</span>
+      <h2 id="about-title" class="label-text">{text.about.sectionTitle}</h2>
+    </div>
+
+    <div class="about-grid">
+
+      <div class="manifesto-col" data-reveal>
+        <span class="col-eyebrow mono">PHILOSOPHY // MANIFESTO</span>
+        <h3 class="manifesto-heading">{text.about.manifestoHeading}</h3>
+        <div class="manifesto-body">
+          {text.about.manifestoBody.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+
+      <div class="dossier-col" data-reveal>
+        <span class="col-eyebrow mono">SPECIFICATION // DOSSIER</span>
+        <h3 class="dossier-heading">{text.about.dossierHeading}</h3>
+        <div class="dossier-body">
+          {text.about.dossierParagraphs.map((p) => <p>{p}</p>)}
+        </div>
+
+        <div class="academic-block">
+          <div class="academic-head mono">{text.about.academicHeading}</div>
+          <table class="academic-table">
+            <tbody>
+              <tr>
+                <th scope="row" class="mono">{text.about.labels.degree}</th>
+                <td>{shared.education.degree}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="mono">{text.about.labels.institution}</th>
+                <td>{shared.education.institution}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="mono">{text.about.labels.gpa}</th>
+                <td><strong class="gpa-val mono">{shared.education.gpa}</strong></td>
+              </tr>
+              <tr class="last-row">
+                <th scope="row" class="mono">{text.about.labels.program}</th>
+                <td>{shared.education.program}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-section { border-bottom: 1px solid var(--line); }
+
+  .about-container {
+    max-width: var(--grid-max);
+    margin: 0 auto;
+    padding: clamp(3rem, 5vw, 5.5rem) var(--grid-pad);
+  }
+
+  .section-label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-bottom: 3rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .label-num  { color: var(--vermilion); font-weight: 700; font-size: 0.82rem; }
+  .label-text { font-size: 1.1rem; color: var(--fg); margin: 0; }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  /* Left col */
+  .manifesto-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-right: clamp(1rem, 3vw, 3rem);
+    border-right: 1px solid var(--line);
+    min-width: 0;
+  }
+
+  .col-eyebrow {
+    font-size: 0.68rem;
+    color: var(--fg-muted);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .manifesto-heading {
+    font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+    color: var(--fg);
+  }
+
+  .manifesto-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--fg);
+  }
+
+  /* Right col */
+  .dossier-col { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
+
+  .dossier-heading { font-size: clamp(1.2rem, 2vw, 1.6rem); color: var(--fg); }
+
+  .dossier-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--fg);
+  }
+
+  /* Academic table */
+  .academic-block { border: 1px solid var(--line); background: var(--bg-panel); }
+
+  .academic-head {
+    background: var(--bg-head);
+    border-bottom: 1px solid var(--line);
+    padding: 0.55rem 1rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--fg);
+    letter-spacing: 0.06em;
+  }
+
+  .academic-table { border-collapse: collapse; width: 100%; }
+
+  .academic-table tr { border-bottom: 1px solid var(--line); }
+  @media (hover: hover) {
+    .academic-table tr:hover { background: var(--bg-lift); }
+  }
+  .academic-table tr.last-row { border-bottom: none; }
+
+  .academic-table th {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    width: 34%;
+    color: var(--fg-muted);
+    font-size: 0.74rem;
+    font-weight: 500;
+    vertical-align: top;
+    border-right: 1px solid var(--line);
+  }
+
+  .academic-table td {
+    padding: 0.75rem 1rem;
+    color: var(--fg);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .gpa-val { color: var(--vermilion); font-size: 1rem; }
+
+  @media (max-width: 860px) {
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .manifesto-col {
+      padding-right: 0;
+      border-right: none;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--line);
+    }
+  }
+</style>

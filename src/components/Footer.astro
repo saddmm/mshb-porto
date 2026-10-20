@@ -1,0 +1,69 @@
+---
+import type { SiteText, SharedData } from '@data/types';
+
+interface Props {
+  text: SiteText;
+  shared: SharedData;
+}
+
+const { text, shared } = Astro.props;
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer" data-surface="deep">
+  <div class="footer-inner">
+
+    <div class="footer-left mono">
+      <span class="footer-mark">{text.footer.pageInfo}</span>
+      <span class="footer-sep" aria-hidden="true">//</span>
+      <span class="footer-name">{shared.person.monogram}</span>
+    </div>
+
+    <div class="footer-center mono" aria-label="Current time in WIB">
+      <span class="clock-val" data-clock="wib">00:00:00 WIB</span>
+      <span class="clock-tz">({text.footer.wibClock})</span>
+    </div>
+
+    <div class="footer-right mono">
+      <span class="copyright">© {currentYear} {shared.person.monogram}. {text.footer.rights}</span>
+    </div>
+
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding: 1.5rem var(--grid-pad);
+  }
+
+  .footer-inner {
+    max-width: var(--grid-max);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    flex-wrap: wrap;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+  }
+
+  .footer-left   { display: flex; align-items: center; gap: 0.6rem; }
+  .footer-center { display: flex; align-items: center; gap: 0.5rem; }
+  .footer-right  { display: flex; align-items: center; }
+
+  .footer-mark { color: var(--vermilion); font-weight: 700; }
+  .footer-sep  { color: var(--line); }
+  .footer-name { color: var(--fg-muted); }
+
+  .clock-val   { color: var(--fg); font-weight: 600; }
+  .clock-tz    { color: var(--fg-muted); font-size: 0.64rem; }
+
+  .copyright { color: var(--fg-muted); }
+
+  @media (max-width: 640px) {
+    .footer-inner  { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .footer-center { order: -1; }
+  }
+</style>

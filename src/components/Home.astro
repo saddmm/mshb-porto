@@ -1,0 +1,81 @@
+---
+import type { Locale } from '@data/types';
+import { getText, getShared } from '@data/index';
+import Base from '../layouts/Base.astro';
+import UtilityBar from './UtilityBar.astro';
+import Nav from './Nav.astro';
+import Hero from './Hero.astro';
+import About from './About.astro';
+import ExperienceLog from './ExperienceLog.astro';
+import CaseStudy from './CaseStudy.astro';
+import SkillsMatrix from './SkillsMatrix.astro';
+import Contact from './Contact.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = getText(locale);
+const shared = getShared();
+
+// Surface rhythm: dark → mid → dark → dark → mid → dark → mid → deep
+const caseSurfaces: Array<'dark' | 'mid' | 'deep'> = ['dark', 'mid', 'deep'];
+---
+
+<Base locale={locale} text={text} shared={shared}>
+  <UtilityBar text={text} shared={shared} />
+  <Nav locale={locale} text={text} shared={shared} />
+
+  <main id="main-content">
+    <Hero text={text} shared={shared} />
+    <About text={text} shared={shared} />
+    <ExperienceLog text={text} shared={shared} />
+
+    <!-- Case Studies -->
+    <section id="case-studies" class="case-studies-section" data-surface="dark" aria-labelledby="cases-title">
+      <div class="cases-header">
+        <div class="section-label mono">
+          <span class="label-num">{text.caseStudies.sectionNum} //</span>
+          <h2 id="cases-title" class="label-text">{text.caseStudies.sectionTitle}</h2>
+        </div>
+      </div>
+
+      {shared.caseStudies.map((study, i) => (
+        <CaseStudy
+          study={study}
+          studyText={text.caseStudies.studies[study.id]}
+          labels={text.caseStudies.labels}
+          surface={caseSurfaces[i % caseSurfaces.length]}
+        />
+      ))}
+    </section>
+
+    <SkillsMatrix text={text} shared={shared} />
+    <Contact text={text} shared={shared} />
+  </main>
+
+  <Footer text={text} shared={shared} />
+</Base>
+
+<style>
+  .case-studies-section { background: var(--bg); }
+
+  .cases-header {
+    max-width: var(--grid-max);
+    margin: 0 auto;
+    padding: clamp(2.5rem, 5vw, 4rem) var(--grid-pad) 0;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .label-num  { color: var(--vermilion); font-weight: 700; font-size: 0.82rem; }
+  .label-text { font-size: 1.1rem; color: var(--fg); margin: 0; }
+</style>

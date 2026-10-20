@@ -1,0 +1,277 @@
+---
+import type { SiteText, SharedData } from '@data/types';
+
+interface Props {
+  text: SiteText;
+  shared: SharedData;
+}
+
+const { text, shared } = Astro.props;
+---
+
+<section id="hero" class="hero-section" data-surface="dark" aria-labelledby="hero-title">
+  <div class="hero-container">
+
+    <!-- Ribbon -->
+    <div class="hero-ribbon mono">
+      <span class="r-marker">▸</span>
+      <span class="r-role">{shared.person.rolePrimary}</span>
+      <span class="r-sep" aria-hidden="true">//</span>
+      <span class="r-sub">{shared.person.roleSecondary}</span>
+      <span class="r-sep" aria-hidden="true">//</span>
+      <span class="r-loc">{shared.person.city.toUpperCase()}, {shared.person.country}</span>
+    </div>
+
+    <!-- Grid -->
+    <div class="hero-grid">
+
+      <!-- Left: Name + Statement -->
+      <div class="hero-left">
+        <h1 id="hero-title" class="hero-name" aria-label={shared.person.fullName}>
+          <span class="name-row row-solid">MUHAMMAD</span>
+          <span class="name-row row-solid">SADDAM</span>
+          <span class="name-row row-outline">HEYKAL</span>
+          <span class="name-row row-block">BUSTOMY</span>
+        </h1>
+
+        <div class="hero-statement">
+          <div class="statement-bar" aria-hidden="true"></div>
+          <p class="statement-text">{text.hero.statement}</p>
+        </div>
+      </div>
+
+      <!-- Right: Cards + CTA -->
+      <div class="hero-right">
+
+        <!-- Summary card -->
+        <div class="card-summary" data-reveal>
+          <div class="card-head mono">
+            <span>SYS_CAPABILITY // PROFILE</span>
+            <span class="card-head-loc">{shared.person.city.toUpperCase()}</span>
+          </div>
+          <div class="card-body">
+            <p class="summary-text">{text.hero.summary}</p>
+          </div>
+        </div>
+
+        <!-- Architecture diagram -->
+        <figure class="card-diagram" data-reveal>
+          <div class="diag-head mono">FLOW // HW ⇄ CLIENT ⇄ CLOUD</div>
+          <div class="diag-wrap">
+            <svg viewBox="0 0 540 120" xmlns="http://www.w3.org/2000/svg"
+                 role="img" aria-labelledby="hsvg-title hsvg-desc"
+                 style="min-width: 300px; width: 100%; height: auto;">
+              <title id="hsvg-title">{text.hero.diagramTitle}</title>
+              <desc id="hsvg-desc">{text.hero.diagramDesc}</desc>
+              <defs>
+                <marker id="ha" viewBox="0 0 10 10" refX="9" refY="5"
+                        markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--fg)"/>
+                </marker>
+              </defs>
+              <!-- Grid -->
+              <g opacity="0.06" stroke="var(--fg)" stroke-width="0.5">
+                {[0,40,80,120,160,200,240,280,320,360,400,440,480,520].map(x => (
+                  <line x1={x} y1="0" x2={x} y2="120" />
+                ))}
+                {[0,40,80,120].map(y => (
+                  <line x1="0" y1={y} x2="540" y2={y} />
+                ))}
+              </g>
+              <!-- Node 1 -->
+              <rect x="14" y="30" width="140" height="60" fill="var(--bg-panel)" stroke="var(--fg)" stroke-width="1.5"/>
+              <text x="84" y="54" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="600" fill="var(--fg)" text-anchor="middle">HARDWARE</text>
+              <text x="84" y="70" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--fg-muted)" text-anchor="middle">Biometric · IoT</text>
+              <!-- Edge 1→2 -->
+              <line x1="154" y1="52" x2="196" y2="52" stroke="var(--fg)" stroke-width="1.5" marker-end="url(#ha)"/>
+              <line x1="196" y1="68" x2="154" y2="68" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ha)"/>
+              <rect x="162" y="38" width="28" height="12" fill="var(--bg-panel)"/>
+              <text x="176" y="47" font-family="IBM Plex Mono,monospace" font-size="7" fill="var(--fg-muted)" text-anchor="middle">CMD</text>
+              <!-- Node 2 -->
+              <rect x="200" y="30" width="140" height="60" fill="var(--bg-panel)" stroke="var(--fg)" stroke-width="1.5"/>
+              <text x="270" y="54" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="600" fill="var(--fg)" text-anchor="middle">DESKTOP CLIENT</text>
+              <text x="270" y="70" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--fg-muted)" text-anchor="middle">Electron · Runtime</text>
+              <!-- Edge 2→3 -->
+              <line x1="340" y1="52" x2="382" y2="52" stroke="var(--fg)" stroke-width="1.5" marker-end="url(#ha)"/>
+              <line x1="382" y1="68" x2="340" y2="68" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ha)"/>
+              <rect x="348" y="38" width="28" height="12" fill="var(--bg-panel)"/>
+              <text x="362" y="47" font-family="IBM Plex Mono,monospace" font-size="7" fill="var(--fg-muted)" text-anchor="middle">EVT</text>
+              <!-- Node 3 -->
+              <rect x="386" y="30" width="140" height="60" fill="var(--bg-panel)" stroke="var(--fg)" stroke-width="1.5"/>
+              <text x="456" y="54" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="600" fill="var(--fg)" text-anchor="middle">BACKEND API</text>
+              <text x="456" y="70" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--fg-muted)" text-anchor="middle">Go · NATS JetStream</text>
+            </svg>
+          </div>
+          <figcaption class="diag-caption mono">
+            ARCH // SOLID = CMD · DASHED = ASYNC EVENT
+          </figcaption>
+        </figure>
+
+        <!-- CTA -->
+        <div class="hero-cta">
+          <a href="#case-studies" class="btn btn-solid hero-btn">{text.hero.btnExplore}</a>
+          <a href="#contact"      class="btn btn-outline hero-btn">{text.hero.btnContact}</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-section { border-bottom: 1px solid var(--line); }
+
+  .hero-container {
+    max-width: var(--grid-max);
+    margin: 0 auto;
+    padding: clamp(1.75rem, 4vw, 4rem) var(--grid-pad);
+  }
+
+  /* Ribbon */
+  .hero-ribbon {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.7rem;
+    color: var(--fg-muted);
+    letter-spacing: 0.05em;
+  }
+  .r-marker { color: var(--vermilion); }
+  .r-role   { color: var(--fg); font-weight: 700; }
+  .r-sep    { opacity: 0.3; }
+
+  /* Grid */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+
+  /* Left */
+  .hero-left { display: flex; flex-direction: column; gap: 2.5rem; min-width: 0; }
+
+  .hero-name {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(2.2rem, 4.2vw, 4.5rem);
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    margin: 0;
+  }
+
+  .name-row   { display: block; }
+  .row-solid  { color: var(--fg); }
+
+  .row-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--fg);
+    transition: -webkit-text-stroke-color var(--t-hover);
+  }
+
+  .row-block {
+    display: inline-flex;
+    align-items: center;
+    background: var(--vermilion);
+    color: var(--ink);
+    padding: 0.05em 0.18em;
+    margin-top: 0.06em;
+    transition: background var(--t-hover), color var(--t-hover);
+  }
+
+  @media (hover: hover) {
+    .hero-name:hover .row-outline { -webkit-text-stroke-color: var(--vermilion); }
+    .hero-name:hover .row-block   { background: var(--fg); color: var(--bg); }
+  }
+
+  /* Statement */
+  .hero-statement { display: flex; gap: 1.25rem; align-items: flex-start; }
+  .statement-bar  { width: 4px; background: var(--vermilion); flex-shrink: 0; align-self: stretch; }
+  .statement-text {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.1rem, 2vw, 1.55rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--fg);
+  }
+
+  /* Right */
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  /* Summary card */
+  .card-summary { border: 1px solid var(--line); background: var(--bg-panel); }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-head);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--fg);
+  }
+  .card-head-loc { color: var(--fg-muted); }
+  .card-body     { padding: 1.25rem 1rem; }
+  .summary-text  { font-size: 1rem; line-height: 1.65; color: var(--fg); }
+
+  /* Diagram card */
+  .card-diagram {
+    border: 1px solid var(--line);
+    background: var(--bg-panel);
+    margin: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .diag-head {
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-head);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    color: var(--fg-muted);
+  }
+  .diag-wrap {
+    padding: 1rem 0.75rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+  .diag-wrap::-webkit-scrollbar { display: none; }
+  .diag-caption {
+    padding: 0.4rem 1rem;
+    border-top: 1px solid var(--line);
+    background: var(--bg-lift);
+    font-size: 0.6rem;
+    color: var(--fg-muted);
+    letter-spacing: 0.04em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* CTA */
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+  .hero-btn  { min-height: 48px; padding: 0 1.5rem; font-size: 0.8rem; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-name { font-size: clamp(1.9rem, 9.5vw, 3.6rem); }
+  }
+</style>

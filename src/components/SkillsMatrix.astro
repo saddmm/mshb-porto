@@ -1,0 +1,131 @@
+---
+import type { SiteText, SharedData } from '@data/types';
+
+interface Props {
+  text: SiteText;
+  shared: SharedData;
+}
+
+const { text, shared } = Astro.props;
+---
+
+<section id="skills" class="skills-section" data-surface="mid" aria-labelledby="skills-title">
+  <div class="skills-container">
+
+    <div class="section-label mono">
+      <span class="label-num">{text.skills.sectionNum} //</span>
+      <h2 id="skills-title" class="label-text">{text.skills.sectionTitle}</h2>
+    </div>
+
+    <div class="matrix-grid">
+      {shared.skills.map((group) => (
+        <article class="matrix-card" data-reveal>
+          <header class="card-head mono">
+            <span class="group-num">{group.number}</span>
+            <span class="group-div" aria-hidden="true">//</span>
+            <h3 class="group-title">{group.title}</h3>
+          </header>
+          <ul class="skill-list">
+            {group.skills.map((skill) => (
+              <li class="skill-row">
+                <span class="skill-dot" aria-hidden="true"></span>
+                <span class="skill-name mono">{skill}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .skills-section { border-bottom: 1px solid var(--line); }
+
+  .skills-container {
+    max-width: var(--grid-max);
+    margin: 0 auto;
+    padding: clamp(3rem, 5vw, 5.5rem) var(--grid-pad);
+  }
+
+  .section-label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-bottom: 3rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .label-num  { color: var(--vermilion); font-weight: 700; font-size: 0.82rem; }
+  .label-text { font-size: 1.1rem; color: var(--fg); margin: 0; }
+
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--line);
+    background: var(--line);
+  }
+
+  /* Card */
+  .matrix-card {
+    background: var(--bg-panel);
+    display: flex;
+    flex-direction: column;
+    transition: background var(--t-hover);
+  }
+  @media (hover: hover) {
+    .matrix-card:hover { background: var(--bg-lift); }
+  }
+
+  /* Card head */
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-head);
+    font-size: 0.7rem;
+  }
+
+  .group-num   { color: var(--vermilion); font-weight: 800; }
+  .group-div   { color: var(--fg-muted); opacity: 0.4; }
+  .group-title { font-size: 0.76rem; font-weight: 700; color: var(--fg); margin: 0; letter-spacing: 0.04em; }
+
+  /* Skill list */
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    padding: 0.4rem 0;
+    flex: 1;
+  }
+
+  .skill-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--line);
+    transition: background var(--t-hover), padding-left var(--t-hover);
+    cursor: default;
+  }
+  .skill-row:last-child { border-bottom: none; }
+  @media (hover: hover) {
+    .skill-row:hover { background: var(--bg); padding-left: 1.35rem; }
+    .skill-row:hover .skill-dot { transform: scale(1.5); }
+  }
+
+  .skill-dot {
+    width: 4px; height: 4px;
+    background: var(--vermilion);
+    flex-shrink: 0;
+    transition: transform var(--t-hover);
+  }
+
+  .skill-name { font-size: 0.8rem; font-weight: 500; color: var(--fg); }
+
+  @media (max-width: 600px) { .matrix-grid { grid-template-columns: 1fr; } }
+</style>
