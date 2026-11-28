@@ -13,7 +13,7 @@ export const sharedData: SharedData = {
     githubUrl: 'https://github.com/saddmm',
     linkedinUser: 'saddmm',
     linkedinUrl: 'https://linkedin.com/in/saddmm',
-    cvUrl: 'https://drive.google.com/file/d/1DLQ7z_C125I849p6tTrdKkM-HIQ8_qBt/view?usp=sharing',
+    cvUrl: 'https://drive.google.com/file/d/1sk4qSQb4lak1Ixl0CjRDJoxGf9CnWtaI/view?usp=drivesdk',
   },
   education: {
     degree: 'S1 Informatika',

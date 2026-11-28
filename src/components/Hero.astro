@@ -111,7 +111,17 @@ const dn = text.hero.diagramNodes;
         <!-- CTA -->
         <div class="hero-cta">
           <a href="#case-studies" class="btn btn-solid hero-btn">{text.hero.btnExplore}</a>
-          <a href="#contact"      class="btn btn-outline hero-btn">{text.hero.btnContact}</a>
+          {shared.person.cvUrl && (
+            <a
+              href={shared.person.cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline hero-btn"
+            >
+              {text.nav.cv} ↗
+            </a>
+          )}
+          <a href="#contact" class="btn btn-outline hero-btn">{text.hero.btnContact}</a>
         </div>
 
       </div>
@@ -266,8 +276,8 @@ const dn = text.hero.diagramNodes;
   }
 
   /* CTA */
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 0.85rem; }
-  .hero-btn  { min-height: 48px; padding: 0 1.5rem; font-size: 0.8rem; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 0.85rem; padding: 0 5px 5px 0; }
+  .hero-btn  { min-height: 48px; padding: 0 1.35rem; font-size: 0.8rem; }
 
   @media (max-width: 900px) {
     .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
