@@ -5,19 +5,20 @@ export default defineConfig({
   site: 'https://saddmm.github.io',
   output: 'static',
   i18n: {
-    defaultLocale: 'en',
-    locales: ['en', 'id'],
+    defaultLocale: 'id',
+    locales: ['id', 'en'],
     routing: {
       prefixDefaultLocale: false,
     },
   },
   integrations: [
     sitemap({
+      filter: (page) => page !== 'https://saddmm.github.io/id/',
       i18n: {
-        defaultLocale: 'en',
+        defaultLocale: 'id',
         locales: {
-          en: 'en',
           id: 'id',
+          en: 'en',
         },
       },
     }),

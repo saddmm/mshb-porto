@@ -8,18 +8,9 @@ interface Props {
 const { currentLocale } = Astro.props;
 ---
 
-<div class="lang-switch" role="navigation" aria-label="Language selection">
+<div class="lang-switch" role="navigation" aria-label={currentLocale === 'id' ? 'Pilihan bahasa' : 'Language selection'}>
   <a
     href="/"
-    class:list={['btn mono lang-btn', currentLocale === 'en' ? 'btn-solid' : 'btn-outline']}
-    hreflang="en"
-    lang="en"
-    aria-label="Switch to English"
-    aria-current={currentLocale === 'en' ? 'page' : undefined}
-    data-lang-switch
-  >EN</a>
-  <a
-    href="/id/"
     class:list={['btn mono lang-btn', currentLocale === 'id' ? 'btn-solid' : 'btn-outline']}
     hreflang="id"
     lang="id"
@@ -27,6 +18,15 @@ const { currentLocale } = Astro.props;
     aria-current={currentLocale === 'id' ? 'page' : undefined}
     data-lang-switch
   >ID</a>
+  <a
+    href="/en/"
+    class:list={['btn mono lang-btn', currentLocale === 'en' ? 'btn-solid' : 'btn-outline']}
+    hreflang="en"
+    lang="en"
+    aria-label="Switch to English"
+    aria-current={currentLocale === 'en' ? 'page' : undefined}
+    data-lang-switch
+  >EN</a>
 </div>
 
 <style>

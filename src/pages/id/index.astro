@@ -1,5 +1,18 @@
 ---
-import Home from '../../components/Home.astro';
+// Keep /id/ redirecting to root / since Indonesian is now the default locale
 ---
-
-<Home locale="id" />
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content="0; url=/" />
+    <link rel="canonical" href="https://saddmm.github.io/" />
+    <title>Muhammad Saddam Heykal Bustomy</title>
+  </head>
+  <body>
+    <script is:inline>
+      window.location.replace('/');
+    </script>
+    <p>Mengalihkan ke <a href="/">halaman utama</a>...</p>
+  </body>
+</html>
