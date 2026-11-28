@@ -84,13 +84,13 @@ export const enText: SiteText = {
       'EXP-01': {
         systemCategory: 'Biometric Attendance Platform & IoT Device Middleware',
         contributions: [
-          'Fixed the legacy Node.js push SDK by removing per-device, per-second MySQL polling, cutting server CPU usage from ~90% to ~20% and stopping 30 GB/5 min traffic spikes.',
-          'Built unified Go middleware (team-device-hub) on NATS JetStream that combines 5 biometric device protocols (Vivo, Revo, Vida, Vega, ZKTeco) into one hub, replacing 5 separate polling services.',
-          'Separated brand-specific command formats (CGI-Digest, binary hex, ISAPI XML, JSON) behind a pluggable translator layer so adding a new hardware brand requires no changes to shared code.',
-          'Built a priority command queue (high, normal, low) backed by NATS KV, supporting both HTTP pull polling and persistent TCP push connections.',
-          'Wrote Go, PHP (REST), and PHP (NATS) client libraries with device capability checks and sub-millisecond in-memory filtering for fleets of 100,000+ devices.',
-          'Developed the Windows Electron attendance desktop app (v1.6.4) managing four bundled child programs (.NET Revo adaptor, PocketBase Go backend, ZK adaptor, Realand adaptor) with full Windows 7 support.',
-          'Built the fio-nats-listener Go daemon to sync biometric templates and stream real-time events between the legacy Laravel MySQL database and NATS JetStream.',
+          'Refactored the legacy Node.js push service by removing per-second database polling per device, significantly lowering server CPU load and eliminating recurring bandwidth spikes.',
+          'Built unified Go IoT middleware on NATS JetStream that consolidates multiple biometric device protocols into a single event-driven hub, replacing several separate polling services.',
+          'Designed a pluggable protocol translator layer that separates device-specific command formats from the core engine, allowing new hardware models to be integrated without changing shared code.',
+          'Implemented a priority command queue (high, normal, low) backed by NATS KV, supporting both HTTP pull polling and persistent TCP push connections.',
+          'Wrote Go and PHP client libraries (REST and NATS) with device capability checks and fast in-memory filtering for large device fleets.',
+          'Developed a Windows Electron desktop attendance application that coordinates multiple local background adaptors (including .NET and Go services) with support down to Windows 7.',
+          'Built a Go background listener service to sync biometric templates and stream real-time device events between the existing SQL database and NATS JetStream.',
         ],
       },
       'EXP-02': {
