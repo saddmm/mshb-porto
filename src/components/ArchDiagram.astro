@@ -3,10 +3,11 @@ import type { DiagramData, DiagramNode } from '@data/types';
 
 interface Props {
   diagram: DiagramData;
+  prefix?: string;
   inverted?: boolean; // kept for API compat, unused — SVG inherits CSS vars
 }
 
-const { diagram } = Astro.props;
+const { diagram, prefix = 'FLOW' } = Astro.props;
 
 const nodeMap = new Map<string, DiagramNode>();
 diagram.nodes.forEach((n) => nodeMap.set(n.id, n));
@@ -14,7 +15,7 @@ diagram.nodes.forEach((n) => nodeMap.set(n.id, n));
 function getEdgeCoords(fromId: string, toId: string) {
   const fromNode = nodeMap.get(fromId);
   const toNode = nodeMap.get(toId);
-  if (!fromNode || !toNode) return { x1: 0, y1: 0, x2: 0, y2: 0, midX: 0, midY: 0 };
+  if (!fromNode || !toNode) return { x1: 0, y1: 0, x2: 0, y2: 0, midX: 0, midY: 0, isVertical: false };
 
   let x1: number, y1: number, x2: number, y2: number;
 
@@ -32,7 +33,15 @@ function getEdgeCoords(fromId: string, toId: string) {
     x2 = toNode.x + toNode.w / 2;     y2 = toNode.y + toNode.h;
   }
 
-  return { x1, y1, x2, y2, midX: (x1 + x2) / 2, midY: (y1 + y2) / 2 };
+  return {
+    x1,
+    y1,
+    x2,
+    y2,
+    midX: (x1 + x2) / 2,
+    midY: (y1 + y2) / 2,
+    isVertical: Math.abs(x1 - x2) < 5,
+  };
 }
 
 const diagId = diagram.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
@@ -47,7 +56,7 @@ const arrowDashedId = `arrow-d-${diagId}`;
       role="img"
       aria-labelledby={`diag-title-${diagId}`}
       class="diagram-svg"
-      style={`min-width: ${Math.min(diagram.width, 520)}px`}
+      style={`min-width: ${Math.min(diagram.width, 540)}px`}
     >
       <title id={`diag-title-${diagId}`}>{diagram.title}</title>
       <desc>{diagram.desc}</desc>
@@ -77,6 +86,10 @@ const arrowDashedId = `arrow-d-${diagId}`;
       {diagram.edges.map((edge) => {
         const c = getEdgeCoords(edge.from, edge.to);
         const markerId = edge.style === 'dashed' ? `url(#${arrowDashedId})` : `url(#${arrowSolidId})`;
+        const labelBgWidth = edge.label ? edge.label.length * 5.6 + 10 : 0;
+        const labelRectY = c.isVertical ? c.midY - 7 : c.midY - 19;
+        const labelTextY = c.isVertical ? c.midY + 3 : c.midY - 9;
+
         return (
           <g class="diagram-edge">
             <line
@@ -89,15 +102,15 @@ const arrowDashedId = `arrow-d-${diagId}`;
             {edge.label && (
               <g>
                 <rect
-                  x={c.midX - edge.label.length * 3.2}
-                  y={c.midY - 16}
-                  width={edge.label.length * 6.4}
-                  height={13}
+                  x={c.midX - labelBgWidth / 2}
+                  y={labelRectY}
+                  width={labelBgWidth}
+                  height={14}
                   class="label-bg"
                 />
                 <text
                   x={c.midX}
-                  y={c.midY - 6}
+                  y={labelTextY}
                   class="label-text"
                   font-family="IBM Plex Mono,monospace"
                   font-size="8.5"
@@ -124,22 +137,9 @@ const arrowDashedId = `arrow-d-${diagId}`;
               stroke-width="1.5"
               stroke-dasharray={node.inferred ? '5 3' : undefined}
             />
-            {node.inferred && (
-              <text
-                x={node.x + node.w - 5}
-                y={node.y + 11}
-                font-family="IBM Plex Mono,monospace"
-                font-size="7"
-                font-weight="700"
-                text-anchor="end"
-                fill="var(--vermilion)"
-              >
-                (INFERRED)
-              </text>
-            )}
             <text
               x={node.x + node.w / 2}
-              y={node.y + (node.h / 2) - ((lines.length - 1) * 7)}
+              y={node.y + (node.h / 2) - ((lines.length - 1) * 7.5)}
               font-family="IBM Plex Mono,monospace"
               font-size="10"
               font-weight="600"
@@ -150,8 +150,8 @@ const arrowDashedId = `arrow-d-${diagId}`;
               {lines.map((line, idx) => (
                 <tspan
                   x={node.x + node.w / 2}
-                  dy={idx === 0 ? 0 : 14}
-                  font-size={idx === 0 ? '10' : '8.5'}
+                  dy={idx === 0 ? 0 : 15}
+                  font-size={idx === 0 ? '9.5' : '8.5'}
                   font-weight={idx === 0 ? '600' : '400'}
                   class:list={[idx === 0 ? 'node-label-primary' : 'node-label-secondary']}
                 >
@@ -165,10 +165,7 @@ const arrowDashedId = `arrow-d-${diagId}`;
     </svg>
   </div>
   <figcaption class="diagram-caption mono">
-    <span>SYS_DIAGRAM // {diagram.title}</span>
-    {diagram.nodes.some(n => n.inferred) && (
-      <span class="caption-inferred">* inferred runtime nodes</span>
-    )}
+    <span>{prefix} // {diagram.title}</span>
   </figcaption>
 </figure>
 
@@ -223,8 +220,6 @@ const arrowDashedId = `arrow-d-${diagId}`;
     color: var(--fg-muted);
     gap: 1rem;
   }
-
-  .caption-inferred { color: var(--vermilion); font-weight: 600; flex-shrink: 0; }
 
   @media (max-width: 768px) {
     .diagram-scroll { justify-content: flex-start; }

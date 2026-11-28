@@ -1,5 +1,6 @@
 ---
 import type { CaseStudyShared, CaseStudyText } from '@data/types';
+import { buildDiagramData } from '@data/index';
 import ArchDiagram from './ArchDiagram.astro';
 
 interface Props {
@@ -14,12 +15,13 @@ interface Props {
     stack: string;
     repoLink: string;
     liveLink: string;
-    inferredNote: string;
+    diagramPrefix: string;
   };
 }
 
 const { study, studyText, surface = 'dark', labels } = Astro.props;
 const inverted = surface === 'deep';
+const diagramData = buildDiagramData(study.diagram, studyText.diagram);
 ---
 
 <article
@@ -33,7 +35,7 @@ const inverted = surface === 'deep';
     <header class="cs-header">
       <div class="cs-top mono">
         <span class="cs-num">{study.num}</span>
-        <span class="cs-cat">{study.category}</span>
+        <span class="cs-cat">{studyText.category ?? study.category}</span>
         <span class="cs-year">{study.year}</span>
         <div class="cs-links">
           {study.repoUrl && (
@@ -76,7 +78,7 @@ const inverted = surface === 'deep';
           </div>
           <div class="prose-block">
             <h4 class="prose-label mono">{labels.architecture}</h4>
-            <ArchDiagram diagram={study.diagram} />
+            <ArchDiagram diagram={diagramData} prefix={labels.diagramPrefix} />
           </div>
           <div class="prose-block">
             <h4 class="prose-label mono">{labels.implementation}</h4>
@@ -98,7 +100,7 @@ const inverted = surface === 'deep';
       <div class="wide-layout">
         <div class="wide-diagram">
           <h4 class="prose-label mono">{labels.architecture}</h4>
-          <ArchDiagram diagram={study.diagram} />
+          <ArchDiagram diagram={diagramData} prefix={labels.diagramPrefix} />
         </div>
         <div class="wide-cols">
           <div class="wide-col">
@@ -166,7 +168,7 @@ const inverted = surface === 'deep';
         </div>
         <div class="inv-diagram">
           <h4 class="prose-label mono">{labels.architecture}</h4>
-          <ArchDiagram diagram={study.diagram} inverted={inverted} />
+          <ArchDiagram diagram={diagramData} prefix={labels.diagramPrefix} inverted={inverted} />
         </div>
       </div>
     )}

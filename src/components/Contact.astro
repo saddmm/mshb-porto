@@ -28,7 +28,7 @@ const { text, shared } = Astro.props;
       <article class="comm-card card-email">
         <div class="card-head mono">
           <span class="head-label">{text.contact.labels.email}</span>
-          <span class="head-status">PUB // VERIFIED</span>
+          <span class="head-status">{text.contact.labels.emailStatus}</span>
         </div>
         <div class="card-body">
           <a href={`mailto:${shared.person.email}`} class="contact-link contact-link-lg">
@@ -51,7 +51,7 @@ const { text, shared } = Astro.props;
       <article class="comm-card">
         <div class="card-head mono">
           <span class="head-label">{text.contact.labels.github}</span>
-          <span class="head-status">PUB // OPEN SOURCE</span>
+          <span class="head-status">{text.contact.labels.githubStatus}</span>
         </div>
         <div class="card-body">
           {shared.person.githubUrl ? (
@@ -68,7 +68,7 @@ const { text, shared } = Astro.props;
       <article class="comm-card">
         <div class="card-head mono">
           <span class="head-label">{text.contact.labels.linkedin}</span>
-          <span class="head-status">PUB // PROFESSIONAL</span>
+          <span class="head-status">{text.contact.labels.linkedinStatus}</span>
         </div>
         <div class="card-body">
           {shared.person.linkedinUrl ? (
@@ -85,12 +85,12 @@ const { text, shared } = Astro.props;
       <article class="comm-card">
         <div class="card-head mono">
           <span class="head-label">{text.contact.labels.cv}</span>
-          <span class="head-status">DOC // PDF</span>
+          <span class="head-status">{text.contact.labels.cvStatus}</span>
         </div>
         <div class="card-body">
           {shared.person.cvUrl ? (
             <a href={shared.person.cvUrl} target="_blank" rel="noopener noreferrer" class="contact-link">
-              SPECIFICATION SHEET ↗
+              {text.contact.labels.cvAction}
             </a>
           ) : (
             <span class="not-pub mono">{text.contact.labels.notPublished}</span>

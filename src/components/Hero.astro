@@ -7,6 +7,7 @@ interface Props {
 }
 
 const { text, shared } = Astro.props;
+const dn = text.hero.diagramNodes;
 ---
 
 <section id="hero" class="hero-section" data-surface="dark" aria-labelledby="hero-title">
@@ -17,7 +18,7 @@ const { text, shared } = Astro.props;
       <span class="r-marker">▸</span>
       <span class="r-role">{shared.person.rolePrimary}</span>
       <span class="r-sep" aria-hidden="true">//</span>
-      <span class="r-sub">{shared.person.roleSecondary}</span>
+      <span class="r-sub">{text.hero.roleSecondary}</span>
       <span class="r-sep" aria-hidden="true">//</span>
       <span class="r-loc">{shared.person.city.toUpperCase()}, {shared.person.country}</span>
     </div>
@@ -46,7 +47,7 @@ const { text, shared } = Astro.props;
         <!-- Summary card -->
         <div class="card-summary" data-reveal>
           <div class="card-head mono">
-            <span>SYS_CAPABILITY // PROFILE</span>
+            <span>{text.hero.profileLabel}</span>
             <span class="card-head-loc">{shared.person.city.toUpperCase()}</span>
           </div>
           <div class="card-body">
@@ -56,11 +57,11 @@ const { text, shared } = Astro.props;
 
         <!-- Architecture diagram -->
         <figure class="card-diagram" data-reveal>
-          <div class="diag-head mono">FLOW // HW ⇄ CLIENT ⇄ CLOUD</div>
+          <div class="diag-head mono">{text.hero.diagramHeader}</div>
           <div class="diag-wrap">
-            <svg viewBox="0 0 540 120" xmlns="http://www.w3.org/2000/svg"
+            <svg viewBox="0 0 598 128" xmlns="http://www.w3.org/2000/svg"
                  role="img" aria-labelledby="hsvg-title hsvg-desc"
-                 style="min-width: 300px; width: 100%; height: auto;">
+                 style="min-width: 340px; width: 100%; height: auto;">
               <title id="hsvg-title">{text.hero.diagramTitle}</title>
               <desc id="hsvg-desc">{text.hero.diagramDesc}</desc>
               <defs>
@@ -71,39 +72,39 @@ const { text, shared } = Astro.props;
               </defs>
               <!-- Grid -->
               <g opacity="0.06" stroke="var(--fg)" stroke-width="0.5">
-                {[0,40,80,120,160,200,240,280,320,360,400,440,480,520].map(x => (
-                  <line x1={x} y1="0" x2={x} y2="120" />
+                {[0,40,80,120,160,200,240,280,320,360,400,440,480,520,560].map(x => (
+                  <line x1={x} y1="0" x2={x} y2="128" />
                 ))}
                 {[0,40,80,120].map(y => (
-                  <line x1="0" y1={y} x2="540" y2={y} />
+                  <line x1="0" y1={y} x2="598" y2={y} />
                 ))}
               </g>
               <!-- Node 1 -->
-              <rect x="14" y="30" width="140" height="60" fill="var(--bg-panel)" stroke="var(--fg)" stroke-width="1.5"/>
-              <text x="84" y="54" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="600" fill="var(--fg)" text-anchor="middle">HARDWARE</text>
-              <text x="84" y="70" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--fg-muted)" text-anchor="middle">Biometric · IoT</text>
-              <!-- Edge 1→2 -->
-              <line x1="154" y1="52" x2="196" y2="52" stroke="var(--fg)" stroke-width="1.5" marker-end="url(#ha)"/>
-              <line x1="196" y1="68" x2="154" y2="68" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ha)"/>
-              <rect x="162" y="38" width="28" height="12" fill="var(--bg-panel)"/>
-              <text x="176" y="47" font-family="IBM Plex Mono,monospace" font-size="7" fill="var(--fg-muted)" text-anchor="middle">CMD</text>
+              <rect x="10" y="34" width="146" height="68" fill="var(--bg-panel)" stroke="var(--fg)" stroke-width="1.5"/>
+              <text x="83" y="61" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600" fill="var(--fg)" text-anchor="middle">{dn.hardwareTitle}</text>
+              <text x="83" y="77" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--fg-muted)" text-anchor="middle">{dn.hardwareSub}</text>
+              <!-- Edge 1<->2 -->
+              <text x="191" y="46" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--fg-muted)" text-anchor="middle">{dn.upEdge1}</text>
+              <line x1="156" y1="56" x2="222" y2="56" stroke="var(--fg)" stroke-width="1.5" marker-end="url(#ha)"/>
+              <line x1="226" y1="80" x2="160" y2="80" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ha)"/>
+              <text x="191" y="95" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--fg-muted)" text-anchor="middle">{dn.downEdge2}</text>
               <!-- Node 2 -->
-              <rect x="200" y="30" width="140" height="60" fill="var(--bg-panel)" stroke="var(--fg)" stroke-width="1.5"/>
-              <text x="270" y="54" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="600" fill="var(--fg)" text-anchor="middle">DESKTOP CLIENT</text>
-              <text x="270" y="70" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--fg-muted)" text-anchor="middle">Electron · Runtime</text>
-              <!-- Edge 2→3 -->
-              <line x1="340" y1="52" x2="382" y2="52" stroke="var(--fg)" stroke-width="1.5" marker-end="url(#ha)"/>
-              <line x1="382" y1="68" x2="340" y2="68" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ha)"/>
-              <rect x="348" y="38" width="28" height="12" fill="var(--bg-panel)"/>
-              <text x="362" y="47" font-family="IBM Plex Mono,monospace" font-size="7" fill="var(--fg-muted)" text-anchor="middle">EVT</text>
+              <rect x="226" y="34" width="146" height="68" fill="var(--bg-panel)" stroke="var(--fg)" stroke-width="1.5"/>
+              <text x="299" y="61" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600" fill="var(--fg)" text-anchor="middle">{dn.clientTitle}</text>
+              <text x="299" y="77" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--fg-muted)" text-anchor="middle">{dn.clientSub}</text>
+              <!-- Edge 2<->3 -->
+              <text x="407" y="46" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--fg-muted)" text-anchor="middle">{dn.upEdge2}</text>
+              <line x1="372" y1="56" x2="438" y2="56" stroke="var(--fg)" stroke-width="1.5" marker-end="url(#ha)"/>
+              <line x1="442" y1="80" x2="376" y2="80" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ha)"/>
+              <text x="407" y="95" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--fg-muted)" text-anchor="middle">{dn.downEdge1}</text>
               <!-- Node 3 -->
-              <rect x="386" y="30" width="140" height="60" fill="var(--bg-panel)" stroke="var(--fg)" stroke-width="1.5"/>
-              <text x="456" y="54" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="600" fill="var(--fg)" text-anchor="middle">BACKEND API</text>
-              <text x="456" y="70" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--fg-muted)" text-anchor="middle">Go · NATS JetStream</text>
+              <rect x="442" y="34" width="146" height="68" fill="var(--bg-panel)" stroke="var(--fg)" stroke-width="1.5"/>
+              <text x="515" y="61" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600" fill="var(--fg)" text-anchor="middle">{dn.serverTitle}</text>
+              <text x="515" y="77" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--fg-muted)" text-anchor="middle">{dn.serverSub}</text>
             </svg>
           </div>
           <figcaption class="diag-caption mono">
-            ARCH // SOLID = CMD · DASHED = ASYNC EVENT
+            {text.hero.diagramCaption}
           </figcaption>
         </figure>
 
@@ -255,15 +256,13 @@ const { text, shared } = Astro.props;
   }
   .diag-wrap::-webkit-scrollbar { display: none; }
   .diag-caption {
-    padding: 0.4rem 1rem;
+    padding: 0.5rem 1rem;
     border-top: 1px solid var(--line);
     background: var(--bg-lift);
-    font-size: 0.6rem;
+    font-size: 0.64rem;
+    line-height: 1.45;
     color: var(--fg-muted);
-    letter-spacing: 0.04em;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    letter-spacing: 0.03em;
   }
 
   /* CTA */

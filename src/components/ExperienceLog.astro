@@ -38,7 +38,7 @@ const { text, shared } = Astro.props;
                 </div>
                 <div class="meta-cell">
                   <span class="cell-label">{text.experience.tableHeaders.role}</span>
-                  <span class="cell-val">{exp.role}</span>
+                  <span class="cell-val">{entryText?.role ?? exp.role}</span>
                 </div>
               </div>
             </div>
@@ -46,7 +46,7 @@ const { text, shared } = Astro.props;
             <div class="cat-bar mono">
               <span class="cat-key">{text.experience.tableHeaders.category}</span>
               <span class="cat-sep" aria-hidden="true">//</span>
-              <span class="cat-val">{exp.systemCategory}</span>
+              <span class="cat-val">{entryText?.systemCategory ?? exp.systemCategory}</span>
             </div>
 
             <div class="contributions">
