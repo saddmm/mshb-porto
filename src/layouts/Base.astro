@@ -11,9 +11,9 @@ interface Props {
 
 const { locale, text, shared } = Astro.props;
 const siteUrl = 'https://saddmm.github.io';
-const canonicalUrl = locale === 'id' ? `${siteUrl}/id/` : `${siteUrl}/`;
-const enUrl = `${siteUrl}/`;
-const idUrl = `${siteUrl}/id/`;
+const idUrl = `${siteUrl}/`;
+const enUrl = `${siteUrl}/en/`;
+const canonicalUrl = locale === 'en' ? enUrl : idUrl;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -49,9 +49,9 @@ const jsonLd = {
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- Hreflang Tags -->
-    <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="id" href={idUrl} />
-    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={idUrl} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />

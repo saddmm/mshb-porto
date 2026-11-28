@@ -57,7 +57,7 @@ const navItems = [
       </a>
 
       <button type="button" class="hamburger" aria-expanded="false"
-              aria-controls="nav-drawer" aria-label="Open navigation menu"
+              aria-controls="nav-drawer" aria-label={text.nav.menuOpen}
               data-nav-toggle>
         <span class="ham-bar"></span>
         <span class="ham-bar"></span>
@@ -114,6 +114,7 @@ const navItems = [
     padding: 0 var(--grid-pad);
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 2rem;
   }
 
@@ -189,7 +190,7 @@ const navItems = [
   .nav-link.is-active .nav-underline     { right: 0; }
 
   /* Actions */
-  .nav-actions { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
+  .nav-actions { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; margin-left: auto; }
   .nav-btn { min-height: 36px; padding: 0 0.8rem; font-size: 0.72rem; }
 
   /* Hamburger */
@@ -269,6 +270,7 @@ const navItems = [
   .drawer-action { width: 100%; min-height: 48px; font-size: 0.85rem; }
 
   @media (max-width: 960px) {
+    .nav-bar     { gap: 0.75rem; }
     .desktop-nav { display: none; }
     .nav-btn     { display: none; }
     .hamburger   { display: flex; }
