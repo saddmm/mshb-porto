@@ -1,8 +1,7 @@
 export type Locale = 'en' | 'id';
 
-export interface DiagramNode {
+export interface DiagramNodeGeometry {
   id: string;
-  label: string;
   x: number;
   y: number;
   w: number;
@@ -10,11 +9,32 @@ export interface DiagramNode {
   inferred?: boolean;
 }
 
-export interface DiagramEdge {
+export interface DiagramEdgeGeometry {
   from: string;
   to: string;
   style: 'solid' | 'dashed';
+}
+
+export interface DiagramNode extends DiagramNodeGeometry {
+  label: string;
+}
+
+export interface DiagramEdge extends DiagramEdgeGeometry {
   label?: string;
+}
+
+export interface DiagramGeometry {
+  width: number;
+  height: number;
+  nodes: DiagramNodeGeometry[];
+  edges: DiagramEdgeGeometry[];
+}
+
+export interface DiagramText {
+  title: string;
+  desc: string;
+  nodes: Record<string, string>;
+  edges: Record<string, string>;
 }
 
 export interface DiagramData {
@@ -36,13 +56,15 @@ export interface CaseStudyShared {
   repoUrl?: string;
   liveUrl?: string;
   stack: string[];
-  diagram: DiagramData;
+  diagram: DiagramGeometry;
 }
 
 export interface CaseStudyText {
+  category?: string;
   problemContext: string;
   engineeringApproach: string;
   keyImplementation: string[];
+  diagram: DiagramText;
 }
 
 export interface ExperienceShared {
@@ -54,6 +76,8 @@ export interface ExperienceShared {
 }
 
 export interface ExperienceText {
+  role?: string;
+  systemCategory?: string;
   contributions: string[];
 }
 
@@ -114,18 +138,36 @@ export interface SiteText {
     switchLangAria: string;
   };
   hero: {
+    roleSecondary: string;
     statement: string;
+    profileLabel: string;
     summary: string;
     btnExplore: string;
     btnContact: string;
+    diagramHeader: string;
     diagramTitle: string;
     diagramDesc: string;
+    diagramCaption: string;
+    diagramNodes: {
+      hardwareTitle: string;
+      hardwareSub: string;
+      clientTitle: string;
+      clientSub: string;
+      serverTitle: string;
+      serverSub: string;
+      upEdge1: string;
+      upEdge2: string;
+      downEdge1: string;
+      downEdge2: string;
+    };
   };
   about: {
     sectionNum: string;
     sectionTitle: string;
+    manifestoEyebrow: string;
     manifestoHeading: string;
     manifestoBody: string[];
+    dossierEyebrow: string;
     dossierHeading: string;
     dossierParagraphs: string[];
     academicHeading: string;
@@ -160,13 +202,14 @@ export interface SiteText {
       stack: string;
       repoLink: string;
       liveLink: string;
-      inferredNote: string;
+      diagramPrefix: string;
     };
     studies: Record<string, CaseStudyText>;
   };
   skills: {
     sectionNum: string;
     sectionTitle: string;
+    groupTitles: Record<string, string>;
   };
   contact: {
     sectionNum: string;
@@ -175,9 +218,14 @@ export interface SiteText {
     lead: string;
     labels: {
       email: string;
+      emailStatus: string;
       github: string;
+      githubStatus: string;
       linkedin: string;
+      linkedinStatus: string;
       cv: string;
+      cvStatus: string;
+      cvAction: string;
       copyEmail: string;
       copiedNotice: string;
       notPublished: string;

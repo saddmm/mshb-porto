@@ -20,7 +20,7 @@ const { text, shared } = Astro.props;
     <div class="about-grid">
 
       <div class="manifesto-col" data-reveal>
-        <span class="col-eyebrow mono">PHILOSOPHY // MANIFESTO</span>
+        <span class="col-eyebrow mono">{text.about.manifestoEyebrow}</span>
         <h3 class="manifesto-heading">{text.about.manifestoHeading}</h3>
         <div class="manifesto-body">
           {text.about.manifestoBody.map((p) => <p>{p}</p>)}
@@ -28,7 +28,7 @@ const { text, shared } = Astro.props;
       </div>
 
       <div class="dossier-col" data-reveal>
-        <span class="col-eyebrow mono">SPECIFICATION // DOSSIER</span>
+        <span class="col-eyebrow mono">{text.about.dossierEyebrow}</span>
         <h3 class="dossier-heading">{text.about.dossierHeading}</h3>
         <div class="dossier-body">
           {text.about.dossierParagraphs.map((p) => <p>{p}</p>)}

@@ -23,7 +23,7 @@ const { text, shared } = Astro.props;
           <header class="card-head mono">
             <span class="group-num">{group.number}</span>
             <span class="group-div" aria-hidden="true">//</span>
-            <h3 class="group-title">{group.title}</h3>
+            <h3 class="group-title">{text.skills.groupTitles[group.number] ?? group.title}</h3>
           </header>
           <ul class="skill-list">
             {group.skills.map((skill) => (
