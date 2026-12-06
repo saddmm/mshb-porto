@@ -209,6 +209,11 @@ const { text, shared } = Astro.props;
     transform: none;
     box-shadow: none;
   }
+  :global(:root[data-theme="light"]) .btn-copy[aria-pressed="true"] {
+    background: #E2F2E0;
+    border-color: #3A6B35;
+    color: #1B4D18;
+  }
 
   .not-pub { font-size: 0.85rem; color: var(--fg-muted); font-style: italic; }
 

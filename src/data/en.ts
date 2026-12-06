@@ -21,6 +21,8 @@ export const enText: SiteText = {
     menuOpen: 'OPEN MENU',
     menuClose: 'CLOSE MENU',
     switchLangAria: 'Switch to Indonesian language',
+    switchToLight: 'Switch to light mode',
+    switchToDark: 'Switch to dark mode',
   },
   hero: {
     roleSecondary: 'BACKEND / WEB & DESKTOP APPS / CLOUD',

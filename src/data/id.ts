@@ -21,6 +21,8 @@ export const idText: SiteText = {
     menuOpen: 'BUKA MENU',
     menuClose: 'TUTUP MENU',
     switchLangAria: 'Ganti ke Bahasa Inggris',
+    switchToLight: 'Aktifkan mode terang',
+    switchToDark: 'Aktifkan mode gelap',
   },
   hero: {
     roleSecondary: 'BACKEND / APLIKASI WEB & DESKTOP / CLOUD',

@@ -1,21 +1,26 @@
 /* ─────────────────────────────────────────────────────────
-   DARK THEME — single theme, no media query switching
+   THEME TOKENS — Dark (default) & Light ([data-theme="light"])
    All colour decisions live here as CSS custom properties.
    Components use --bg / --fg / --fg-muted / --line only.
 ───────────────────────────────────────────────────────── */
 :root {
-  /* Global palette (dark) */
-  --black:     #0D0D0C;
-  --ink-dark:  #141413;
-  --ink:       #1A1917;
-  --ink-mid:   #252422;
-  --ink-lift:  #2E2C29;
-  --ink-line:  #3A3836;
-  --muted:     #7A7874;
-  --ash:       #A09E97;
-  --cream:     #C8C6BF;
-  --paper:     #F0EEE7;
-  --vermilion: #E64B24;
+  /* Global palette */
+  --black:      #0D0D0C;
+  --ink-dark:   #141413;
+  --ink:        #1A1917;
+  --ink-mid:    #252422;
+  --ink-lift:   #2E2C29;
+  --ink-line:   #3A3836;
+  --muted:      #7A7874;
+  --ash:        #A09E97;
+  --cream:      #C8C6BF;
+  --paper:      #F0EEE7;
+  --paper-pure: #F7F5EF;
+  --paper-mid:  #E6E3DA;
+  --paper-deep: #DDD9CE;
+  --paper-head: #E2DFD4;
+  --paper-line: #C5C1B6;
+  --vermilion:  #E64B24;
 
   /* Typography */
   --font-display: 'Archivo Variable', 'Archivo', Arial, sans-serif;
@@ -96,4 +101,43 @@
   --fg:        var(--ink);
   --fg-muted:  var(--ink-mid);
   --line:      var(--ink);
+}
+
+/* ── Light Theme Overrides ──────────────────────────────── */
+:root[data-theme="light"],
+[data-theme="light"] [data-surface="base"],
+[data-theme="light"] [data-surface="dark"] {
+  --bg:        var(--paper);
+  --bg-panel:  var(--paper-pure);
+  --bg-lift:   #E7E4DB;
+  --bg-head:   var(--paper-head);
+  --fg:        var(--ink);
+  --fg-muted:  #5A5751;
+  --line:      var(--paper-line);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+[data-theme="light"] [data-surface="mid"] {
+  --bg:        var(--paper-mid);
+  --bg-panel:  #EFECE4;
+  --bg-lift:   var(--paper-deep);
+  --bg-head:   #D8D4C8;
+  --fg:        var(--ink);
+  --fg-muted:  #55524C;
+  --line:      #B8B4A8;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+[data-theme="light"] [data-surface="deep"] {
+  --bg:        var(--paper-deep);
+  --bg-panel:  #EAE6DC;
+  --bg-lift:   #D2CEC2;
+  --bg-head:   #CFCAC0;
+  --fg:        var(--ink-dark);
+  --fg-muted:  #4F4C46;
+  --line:      #B0ACA0;
+  background: var(--bg);
+  color: var(--fg);
 }

@@ -127,14 +127,16 @@ function createCdpClient(wsUrl) {
   });
 }
 
-async function exportRouteToPdf(cdp, url, outPath) {
+async function exportRouteToPdf(cdp, url, outPath, theme = 'dark') {
+  await cdp.send('Emulation.setEmulatedMedia', { media: '' });
   const loadPromise = cdp.waitForEvent('Page.loadEventFired');
   await cdp.send('Page.navigate', { url });
   await loadPromise;
 
-  // Wait for fonts & reveal classes
+  // Apply theme, wait for fonts & reveal classes
   await cdp.send('Runtime.evaluate', {
     expression: `document.fonts.ready.then(() => {
+      document.documentElement.setAttribute('data-theme', ${JSON.stringify(theme)});
       document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-revealed'));
       return true;
     })`,
@@ -162,6 +164,12 @@ async function exportRouteToPdf(cdp, url, outPath) {
   console.log(`Exported: ${outPath}`);
 }
 
+function parseThemeArg() {
+  const arg = process.argv.find((a) => a.startsWith('--theme='));
+  const val = arg ? arg.split('=')[1] : 'dark';
+  return ['dark', 'light', 'all'].includes(val) ? val : 'dark';
+}
+
 async function main() {
   if (!fs.existsSync(DIST_DIR)) {
     console.error('dist/ not found. Run "npm run build" first.');
@@ -169,6 +177,7 @@ async function main() {
   }
   fs.mkdirSync(EXPORT_DIR, { recursive: true });
 
+  const themeMode = parseThemeArg();
   const { server, port } = await startStaticServer(DIST_DIR);
   const debugPort = 9231;
   const chrome = spawn(
@@ -195,8 +204,14 @@ async function main() {
       mobile: false,
     });
 
-    await exportRouteToPdf(cdp, `http://127.0.0.1:${port}/`, path.join(EXPORT_DIR, 'portfolio-id.pdf'));
-    await exportRouteToPdf(cdp, `http://127.0.0.1:${port}/en/`, path.join(EXPORT_DIR, 'portfolio-en.pdf'));
+    if (themeMode === 'dark' || themeMode === 'all') {
+      await exportRouteToPdf(cdp, `http://127.0.0.1:${port}/`, path.join(EXPORT_DIR, 'portfolio-id.pdf'), 'dark');
+      await exportRouteToPdf(cdp, `http://127.0.0.1:${port}/en/`, path.join(EXPORT_DIR, 'portfolio-en.pdf'), 'dark');
+    }
+    if (themeMode === 'light' || themeMode === 'all') {
+      await exportRouteToPdf(cdp, `http://127.0.0.1:${port}/`, path.join(EXPORT_DIR, 'portfolio-id-light.pdf'), 'light');
+      await exportRouteToPdf(cdp, `http://127.0.0.1:${port}/en/`, path.join(EXPORT_DIR, 'portfolio-en-light.pdf'), 'light');
+    }
 
     cdp.close();
   } finally {

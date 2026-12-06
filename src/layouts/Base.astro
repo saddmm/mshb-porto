@@ -64,9 +64,14 @@ const jsonLd = {
     <!-- JSON-LD -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Inline script to mark JS capability -->
+    <!-- Inline script to mark JS capability and restore saved theme before paint -->
     <script is:inline>
       document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('mshb-theme') === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch {}
     </script>
   </head>
   <body>
@@ -86,6 +91,7 @@ const jsonLd = {
       import { initClock } from '@scripts/clock';
       import { initCopy } from '@scripts/copy';
       import { initLangSwitch } from '@scripts/langswitch';
+      import { initTheme } from '@scripts/theme';
 
       initNav();
       initScrollSpy();
@@ -93,6 +99,7 @@ const jsonLd = {
       initClock();
       initCopy();
       initLangSwitch();
+      initTheme();
     </script>
   </body>
 </html>

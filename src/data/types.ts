@@ -136,6 +136,8 @@ export interface SiteText {
     menuOpen: string;
     menuClose: string;
     switchLangAria: string;
+    switchToLight: string;
+    switchToDark: string;
   };
   hero: {
     roleSecondary: string;

@@ -17,8 +17,8 @@
   }
 
   html, body {
-    background: var(--ink) !important;
-    color: var(--paper) !important;
+    background: var(--bg) !important;
+    color: var(--fg) !important;
     margin: 0 !important;
     padding: 0 !important;
     width: 100% !important;
@@ -42,6 +42,7 @@
   .hamburger,
   .mobile-drawer,
   .lang-switch,
+  .theme-toggle,
   .btn-copy {
     display: none !important;
   }

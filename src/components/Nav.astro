@@ -1,6 +1,7 @@
 ---
 import type { Locale, SiteText, SharedData } from '@data/types';
 import LangSwitch from './LangSwitch.astro';
+import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
   locale: Locale;
@@ -42,6 +43,7 @@ const navItems = [
 
     <div class="nav-actions">
       <LangSwitch currentLocale={locale} />
+      <ThemeToggle text={text} />
 
       {shared.person.cvUrl ? (
         <a href={shared.person.cvUrl} target="_blank" rel="noopener noreferrer"
@@ -228,6 +230,9 @@ const navItems = [
     background: var(--bg-panel);
     border-bottom: 1px solid var(--line);
     box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  }
+  :global(:root[data-theme="light"]) .mobile-drawer {
+    box-shadow: 0 8px 24px rgba(26, 25, 23, 0.16);
   }
   .mobile-drawer.is-open { display: block; }
 
