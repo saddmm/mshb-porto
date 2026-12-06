@@ -26,7 +26,7 @@ export const enText: SiteText = {
     roleSecondary: 'BACKEND SYSTEMS / DESKTOP APPS / HARDWARE INTEGRATION',
     statement: 'BACKEND & SYSTEMS ENGINEER.',
     profileLabel: 'PROFILE // OVERVIEW',
-    summary: 'I build Go middleware that connects multi-brand biometric devices to cloud servers over NATS JetStream, Windows desktop apps that manage multiple local services, and REST/GraphQL APIs that hold up under heavy traffic.',
+    summary: 'I build backend services, REST and GraphQL APIs, and event-driven systems with Go, TypeScript, and Python—alongside desktop and web applications, cloud deployments, and AI-backed services.',
     btnExplore: 'SEE SELECTED PROJECTS ↓',
     btnContact: 'GET IN TOUCH →',
     diagramHeader: 'HOW IT WORKS // DEVICE TO SERVER',
@@ -117,6 +117,34 @@ export const enText: SiteText = {
       diagramPrefix: 'FLOW',
     },
     studies: {
+      'modupos': {
+        category: 'Multi-Tenant POS & Service Operations SaaS',
+        problemContext: 'Service businesses such as barbershops, laundries, and repair shops struggle with generic POS tools that lack work-order queues, technician commission tracking, and separate views for cashiers, owners, and customers.',
+        engineeringApproach: 'Built a modular monolith platform with a Go (Fiber v3) and PostgreSQL backend using Row-Level Security for tenant isolation, paired with a React + TypeScript monorepo deployed across dedicated subdomains on modupos.my.id.',
+        keyImplementation: [
+          'Split the web experience across modupos.my.id (landing), dash.modupos.my.id (owner and operations dashboard), pos.modupos.my.id (cashier terminal), and customer.modupos.my.id (digital receipts, live order tracker, and booking).',
+          'Isolated 11 backend domain modules (auth, tenant, catalog, inventory, commission, pos, finance, booking, billing, employee, public_portal) with PostgreSQL Row-Level Security (WithTenantTx) and type-safe sqlc queries.',
+          'Executed checkout, stock deduction, and technician commission splits inside single ACID database transactions using exact decimal arithmetic (shopspring/decimal).',
+          'Added a tenant-isolated Server-Sent Events (SSE) stream for live order status and cashier updates, deployed on a Linux VPS behind Caddy with automatic TLS.',
+        ],
+        diagram: {
+          title: 'How ModuPOS Subdomains Connect',
+          desc: 'Dedicated web surfaces on modupos.my.id (dash, pos, customer) talk to a single modular Go API backed by PostgreSQL Row-Level Security.',
+          nodes: {
+            dash: 'DASHBOARD\ndash.modupos.my.id',
+            pos: 'POS TERMINAL\npos.modupos.my.id',
+            customer: 'CUSTOMER PORTAL\ncustomer.modupos.my.id',
+            api: 'MODULAR API (GO)\nFiber v3 + SSE Bus',
+            db: 'POSTGRESQL\nTenant RLS + sqlc',
+          },
+          edges: {
+            'dash->api': 'HTTPS / Admin',
+            'pos->api': 'Checkout + SSE',
+            'customer->api': 'Booking / Status',
+            'api->db': 'RLS Tenant Tx',
+          },
+        },
+      },
       'posyandu-api-service': {
         category: 'Community Health API & Child Growth Tracking',
         problemContext: 'Local Posyandu health posts relied on paper books and separate spreadsheets, making data easy to lose and delaying early detection of child stunting and adolescent health follow-ups.',

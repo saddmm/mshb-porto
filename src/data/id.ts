@@ -26,7 +26,7 @@ export const idText: SiteText = {
     roleSecondary: 'SISTEM BACKEND / APLIKASI DESKTOP / INTEGRASI HARDWARE',
     statement: 'BACKEND & SYSTEMS ENGINEER.',
     profileLabel: 'PROFIL // RINGKASAN',
-    summary: 'Saya membangun sistem backend dengan Go untuk menghubungkan berbagai merek mesin absensi ke server cloud lewat NATS JetStream, aplikasi desktop Windows yang menjalankan beberapa program lokal sekaligus, serta REST dan GraphQL API yang tetap lancar dipakai saat akses ramai.',
+    summary: 'Saya membangun layanan backend, REST dan GraphQL API, serta sistem berbasis event menggunakan Go, TypeScript, dan Python—bersama aplikasi desktop dan web, deployment cloud, hingga layanan berbasis AI.',
     btnExplore: 'LIHAT PROYEK PILIHAN ↓',
     btnContact: 'HUBUNGI SAYA →',
     diagramHeader: 'CARA KERJA // MESIN KE SERVER',
@@ -119,6 +119,34 @@ export const idText: SiteText = {
       diagramPrefix: 'ALUR',
     },
     studies: {
+      'modupos': {
+        category: 'Platform Kasir (POS) & Operasional Usaha Multi-Tenant',
+        problemContext: 'Usaha jasa seperti barbershop, laundry, dan bengkel sering kesulitan memakai aplikasi kasir umum karena tidak memiliki antrean order kerja, perhitungan komisi teknisi, serta akses terpisah untuk kasir, pemilik, dan pelanggan.',
+        engineeringApproach: 'Membangun platform modular monolith dengan backend Go (Fiber v3) dan PostgreSQL berbasis Row-Level Security untuk isolasi data tiap usaha, serta monorepo React + TypeScript yang di-deploy ke subdomain terpisah di modupos.my.id.',
+        keyImplementation: [
+          'Memisahkan antarmuka web ke modupos.my.id (landing page), dash.modupos.my.id (dasbor pemilik & operasional), pos.modupos.my.id (terminal kasir), dan customer.modupos.my.id (nota digital, pelacak status order, dan booking).',
+          'Mengisolasi 11 modul domain backend (auth, tenant, catalog, inventory, commission, pos, finance, booking, billing, employee, public_portal) dengan PostgreSQL Row-Level Security (WithTenantTx) dan query type-safe via sqlc.',
+          'Menjalankan checkout, pemotongan stok, dan pembagian komisi pekerja dalam satu transaksi database ACID menggunakan aritmetika desimal presisi (shopspring/decimal).',
+          'Menyediakan stream Server-Sent Events (SSE) terisolasi per tenant untuk pembaruan status order dan kasir secara real-time, di-deploy di VPS Linux dengan Caddy reverse proxy.',
+        ],
+        diagram: {
+          title: 'Arsitektur Multi-Subdomain ModuPOS',
+          desc: 'Subdomain dash, pos, dan customer di modupos.my.id terhubung ke satu API Go modular dengan isolasi tenant PostgreSQL RLS.',
+          nodes: {
+            dash: 'DASBOR ADMIN\ndash.modupos.my.id',
+            pos: 'TERMINAL KASIR\npos.modupos.my.id',
+            customer: 'PORTAL PELANGGAN\ncustomer.modupos.my.id',
+            api: 'API MODULAR (GO)\nFiber v3 + SSE Bus',
+            db: 'POSTGRESQL\nTenant RLS + sqlc',
+          },
+          edges: {
+            'dash->api': 'HTTPS / Admin',
+            'pos->api': 'Checkout + SSE',
+            'customer->api': 'Booking / Status',
+            'api->db': 'RLS Tenant Tx',
+          },
+        },
+      },
       'posyandu-api-service': {
         category: 'API Kesehatan Posyandu & Cek Status Gizi Anak',
         problemContext: 'Pencatatan posyandu yang masih memakai buku tulis dan file spreadsheet terpisah membuat data mudah tercecer, sehingga deteksi risiko stunting pada balita dan pemantauan kesehatan remaja di desa ikut terlambat.',

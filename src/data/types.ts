@@ -46,6 +46,11 @@ export interface DiagramData {
   edges: DiagramEdge[];
 }
 
+export interface LiveSubLink {
+  label: string;
+  url: string;
+}
+
 export interface CaseStudyShared {
   id: string;
   num: string;
@@ -55,6 +60,7 @@ export interface CaseStudyShared {
   layout: 'split' | 'wide' | 'inverted';
   repoUrl?: string;
   liveUrl?: string;
+  liveLinks?: LiveSubLink[];
   stack: string[];
   diagram: DiagramGeometry;
 }
