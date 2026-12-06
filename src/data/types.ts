@@ -46,11 +46,6 @@ export interface DiagramData {
   edges: DiagramEdge[];
 }
 
-export interface LiveSubLink {
-  label: string;
-  url: string;
-}
-
 export interface CaseStudyShared {
   id: string;
   num: string;
@@ -60,7 +55,6 @@ export interface CaseStudyShared {
   layout: 'split' | 'wide' | 'inverted';
   repoUrl?: string;
   liveUrl?: string;
-  liveLinks?: LiveSubLink[];
   stack: string[];
   diagram: DiagramGeometry;
 }
@@ -150,22 +144,6 @@ export interface SiteText {
     summary: string;
     btnExplore: string;
     btnContact: string;
-    diagramHeader: string;
-    diagramTitle: string;
-    diagramDesc: string;
-    diagramCaption: string;
-    diagramNodes: {
-      hardwareTitle: string;
-      hardwareSub: string;
-      clientTitle: string;
-      clientSub: string;
-      serverTitle: string;
-      serverSub: string;
-      upEdge1: string;
-      upEdge2: string;
-      downEdge1: string;
-      downEdge2: string;
-    };
   };
   about: {
     sectionNum: string;

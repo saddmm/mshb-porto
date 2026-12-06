@@ -1,0 +1,181 @@
+/* ─────────────────────────────────────────────────────────
+   PRINT / A4 PDF STYLESHEET
+   Preserves the exact dark brutalist web aesthetic on A4
+   with clean section-aligned page breaks.
+   ───────────────────────────────────────────────────────── */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  html, body {
+    background: var(--ink) !important;
+    color: var(--paper) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  /* Reveal all animated blocks immediately */
+  html.js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  /* Make sticky header static on Page 1 */
+  .site-header {
+    position: static !important;
+  }
+
+  /* Hide web-only interactive controls */
+  .skip-link,
+  .hamburger,
+  .mobile-drawer,
+  .lang-switch,
+  .btn-copy {
+    display: none !important;
+  }
+
+  .status-dot {
+    animation: none !important;
+  }
+
+  /* Remove hard drop-shadows & hover transforms that can look noisy in print */
+  .btn {
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  /* Prevent clipping inside diagrams */
+  .diag-wrap,
+  .diagram-scroll {
+    overflow: visible !important;
+  }
+
+  /* ── Page 1: Masthead + Hero + About ── */
+  .hero-container {
+    padding-top: 2rem !important;
+    padding-bottom: 2.25rem !important;
+  }
+
+  #about {
+    min-height: 1090px;
+    border-bottom: none !important;
+  }
+
+  .about-container {
+    padding-top: 2.25rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+
+  /* ── Page 2: Experience ── */
+  #experience {
+    break-before: page;
+    page-break-before: always;
+    min-height: 1726px;
+    border-bottom: none !important;
+  }
+
+  /* ── Page 3: Selected Projects Header + 01 ModuPOS ── */
+  #case-studies {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .cases-header {
+    padding-top: 2.5rem !important;
+  }
+
+  .cs-block {
+    border-bottom: none !important;
+  }
+
+  .cs-block:first-of-type {
+    padding-top: 2rem !important;
+    padding-bottom: 2.5rem !important;
+    min-height: 1620px;
+  }
+
+  /* ── Pages 4–6: Each remaining Case Study on its own A4 page ── */
+  .cs-block:not(:first-of-type) {
+    break-before: page;
+    page-break-before: always;
+    min-height: 1726px;
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  /* ── Page 7: Skills + Contact + Footer ── */
+  #skills {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .skills-container {
+    padding-top: 2.25rem !important;
+    padding-bottom: 2.25rem !important;
+  }
+
+  #skills .section-label {
+    margin-bottom: 1.5rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+
+  .skill-row {
+    padding: 0.36rem 0.9rem !important;
+  }
+
+  #contact {
+    min-height: 860px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .contact-container {
+    width: 100%;
+    padding-top: 2.25rem !important;
+    padding-bottom: 2.25rem !important;
+    gap: 1.75rem !important;
+  }
+
+  #contact .section-label {
+    margin-bottom: 0 !important;
+    padding-bottom: 0.75rem !important;
+  }
+
+  .contact-headline {
+    font-size: 3.1rem !important;
+  }
+
+  .card-body {
+    padding: 1.1rem 1.25rem !important;
+  }
+
+  .site-footer {
+    padding: 1.15rem var(--grid-pad) !important;
+    min-height: 68px;
+  }
+
+  /* Avoid awkward splits inside cards/blocks */
+  .log-entry,
+  .academic-block,
+  .matrix-card,
+  .comm-card,
+  .arch-diagram,
+  .prose-block,
+  .stack-panel {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

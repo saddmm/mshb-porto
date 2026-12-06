@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "export:pdf": "node scripts/export-pdf.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.1.6",

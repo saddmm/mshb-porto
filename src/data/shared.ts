@@ -44,14 +44,9 @@ export const sharedData: SharedData = {
       name: 'ModuPOS',
       category: 'Multi-Tenant POS & Service Operations SaaS',
       year: '2026',
-      layout: 'split',
+      layout: 'wide',
       liveUrl: 'https://modupos.my.id',
-      liveLinks: [
-        { label: 'DASH', url: 'https://dash.modupos.my.id' },
-        { label: 'POS', url: 'https://pos.modupos.my.id' },
-        { label: 'CUSTOMER', url: 'https://customer.modupos.my.id' },
-      ],
-      stack: ['Go (Fiber v3)', 'PostgreSQL (RLS)', 'sqlc', 'React', 'TypeScript', 'Tailwind CSS', 'SSE', 'Caddy'],
+      stack: ['Go (Fiber v3)', 'PostgreSQL (RLS)', 'sqlc', 'React', 'TypeScript', 'Tailwind CSS', 'SSE', 'Cloudflare Tunnel'],
       diagram: {
         width: 880,
         height: 260,

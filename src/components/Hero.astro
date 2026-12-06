@@ -7,7 +7,6 @@ interface Props {
 }
 
 const { text, shared } = Astro.props;
-const dn = text.hero.diagramNodes;
 ---
 
 <section id="hero" class="hero-section" data-surface="dark" aria-labelledby="hero-title">
@@ -54,59 +53,6 @@ const dn = text.hero.diagramNodes;
             <p class="summary-text">{text.hero.summary}</p>
           </div>
         </div>
-
-        <!-- Architecture diagram -->
-        <figure class="card-diagram" data-reveal>
-          <div class="diag-head mono">{text.hero.diagramHeader}</div>
-          <div class="diag-wrap">
-            <svg viewBox="0 0 598 128" xmlns="http://www.w3.org/2000/svg"
-                 role="img" aria-labelledby="hsvg-title hsvg-desc"
-                 style="min-width: 340px; width: 100%; height: auto;">
-              <title id="hsvg-title">{text.hero.diagramTitle}</title>
-              <desc id="hsvg-desc">{text.hero.diagramDesc}</desc>
-              <defs>
-                <marker id="ha" viewBox="0 0 10 10" refX="9" refY="5"
-                        markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--fg)"/>
-                </marker>
-              </defs>
-              <!-- Grid -->
-              <g opacity="0.06" stroke="var(--fg)" stroke-width="0.5">
-                {[0,40,80,120,160,200,240,280,320,360,400,440,480,520,560].map(x => (
-                  <line x1={x} y1="0" x2={x} y2="128" />
-                ))}
-                {[0,40,80,120].map(y => (
-                  <line x1="0" y1={y} x2="598" y2={y} />
-                ))}
-              </g>
-              <!-- Node 1 -->
-              <rect x="10" y="34" width="146" height="68" fill="var(--bg-panel)" stroke="var(--fg)" stroke-width="1.5"/>
-              <text x="83" y="61" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600" fill="var(--fg)" text-anchor="middle">{dn.hardwareTitle}</text>
-              <text x="83" y="77" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--fg-muted)" text-anchor="middle">{dn.hardwareSub}</text>
-              <!-- Edge 1<->2 -->
-              <text x="191" y="46" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--fg-muted)" text-anchor="middle">{dn.upEdge1}</text>
-              <line x1="156" y1="56" x2="222" y2="56" stroke="var(--fg)" stroke-width="1.5" marker-end="url(#ha)"/>
-              <line x1="226" y1="80" x2="160" y2="80" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ha)"/>
-              <text x="191" y="95" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--fg-muted)" text-anchor="middle">{dn.downEdge2}</text>
-              <!-- Node 2 -->
-              <rect x="226" y="34" width="146" height="68" fill="var(--bg-panel)" stroke="var(--fg)" stroke-width="1.5"/>
-              <text x="299" y="61" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600" fill="var(--fg)" text-anchor="middle">{dn.clientTitle}</text>
-              <text x="299" y="77" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--fg-muted)" text-anchor="middle">{dn.clientSub}</text>
-              <!-- Edge 2<->3 -->
-              <text x="407" y="46" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--fg-muted)" text-anchor="middle">{dn.upEdge2}</text>
-              <line x1="372" y1="56" x2="438" y2="56" stroke="var(--fg)" stroke-width="1.5" marker-end="url(#ha)"/>
-              <line x1="442" y1="80" x2="376" y2="80" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ha)"/>
-              <text x="407" y="95" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--fg-muted)" text-anchor="middle">{dn.downEdge1}</text>
-              <!-- Node 3 -->
-              <rect x="442" y="34" width="146" height="68" fill="var(--bg-panel)" stroke="var(--fg)" stroke-width="1.5"/>
-              <text x="515" y="61" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600" fill="var(--fg)" text-anchor="middle">{dn.serverTitle}</text>
-              <text x="515" y="77" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="var(--fg-muted)" text-anchor="middle">{dn.serverSub}</text>
-            </svg>
-          </div>
-          <figcaption class="diag-caption mono">
-            {text.hero.diagramCaption}
-          </figcaption>
-        </figure>
 
         <!-- CTA -->
         <div class="hero-cta">
@@ -238,42 +184,6 @@ const dn = text.hero.diagramNodes;
   .card-head-loc { color: var(--fg-muted); }
   .card-body     { padding: 1.25rem 1rem; }
   .summary-text  { font-size: 1rem; line-height: 1.65; color: var(--fg); }
-
-  /* Diagram card */
-  .card-diagram {
-    border: 1px solid var(--line);
-    background: var(--bg-panel);
-    margin: 0;
-    max-width: 100%;
-    overflow: hidden;
-  }
-  .diag-head {
-    padding: 0.5rem 1rem;
-    border-bottom: 1px solid var(--line);
-    background: var(--bg-head);
-    font-size: 0.64rem;
-    font-weight: 600;
-    letter-spacing: 0.07em;
-    color: var(--fg-muted);
-  }
-  .diag-wrap {
-    padding: 1rem 0.75rem;
-    overflow-x: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--line) transparent;
-    -webkit-overflow-scrolling: touch;
-    max-width: 100%;
-  }
-  .diag-wrap::-webkit-scrollbar { display: none; }
-  .diag-caption {
-    padding: 0.5rem 1rem;
-    border-top: 1px solid var(--line);
-    background: var(--bg-lift);
-    font-size: 0.64rem;
-    line-height: 1.45;
-    color: var(--fg-muted);
-    letter-spacing: 0.03em;
-  }
 
   /* CTA */
   .hero-cta { display: flex; flex-wrap: wrap; gap: 0.85rem; padding: 0 5px 5px 0; }

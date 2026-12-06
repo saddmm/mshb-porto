@@ -50,12 +50,6 @@ const diagramData = buildDiagramData(study.diagram, studyText.diagram);
               {labels.liveLink} ↗
             </a>
           )}
-          {study.liveLinks?.map((link) => (
-            <a href={link.url} target="_blank" rel="noopener noreferrer"
-               class="btn btn-outline cs-link-btn">
-              {link.label} ↗
-            </a>
-          ))}
         </div>
       </div>
       <h3 class="cs-name">{study.name}</h3>
