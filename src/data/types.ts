@@ -218,6 +218,5 @@ export interface SiteText {
   footer: {
     pageInfo: string;
     wibClock: string;
-    rights: string;
   };
 }

@@ -6,7 +6,7 @@ export const enText: SiteText = {
     description: 'Portfolio of Muhammad Saddam Heykal Bustomy, a software engineer building backend systems, web and desktop applications, and cloud services.',
   },
   utility: {
-    status: 'OPEN TO BACKEND & SYSTEMS ROLES',
+    status: 'OPEN TO SOFTWARE & BACKEND ROLES',
     locationLabel: 'PASURUAN, INDONESIA',
   },
   nav: {
@@ -23,8 +23,8 @@ export const enText: SiteText = {
     switchLangAria: 'Switch to Indonesian language',
   },
   hero: {
-    roleSecondary: 'BACKEND SYSTEMS / DESKTOP APPS / HARDWARE INTEGRATION',
-    statement: 'BACKEND & SYSTEMS ENGINEER.',
+    roleSecondary: 'BACKEND / WEB & DESKTOP APPS / CLOUD',
+    statement: 'SOFTWARE ENGINEER.',
     profileLabel: 'PROFILE // OVERVIEW',
     summary: 'I design and build backend services, REST and GraphQL APIs, and event-driven systems with Go, TypeScript, Python, and PHP, alongside web and desktop applications, cloud deployments, and AI-enabled services for production environments.',
     btnExplore: 'SEE SELECTED PROJECTS ↓',
@@ -246,6 +246,5 @@ export const enText: SiteText = {
   footer: {
     pageInfo: 'SECTION 06 OF 06',
     wibClock: 'WIB / UTC+7',
-    rights: 'ALL RIGHTS RESERVED.',
   },
 };

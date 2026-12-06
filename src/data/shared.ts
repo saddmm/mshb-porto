@@ -5,7 +5,7 @@ export const sharedData: SharedData = {
     fullName: 'Muhammad Saddam Heykal Bustomy',
     monogram: 'MSHB',
     rolePrimary: 'SOFTWARE ENGINEER',
-    roleSecondary: 'BACKEND SYSTEMS / DESKTOP APPS / HARDWARE INTEGRATION',
+    roleSecondary: 'BACKEND / WEB & DESKTOP APPS / CLOUD',
     country: 'INDONESIA',
     city: 'Pasuruan',
     email: 'sadam.abc25@gmail.com',
@@ -96,7 +96,7 @@ export const sharedData: SharedData = {
       name: 'Posyandu API Service',
       category: 'Public Health Backend & Child Growth Calculator',
       year: '2024',
-      layout: 'inverted',
+      layout: 'wide',
       stack: ['Go (Fiber)', 'MySQL', 'GORM', 'JWT', 'Docker', 'Linux VPS'],
       diagram: {
         width: 820,
@@ -120,7 +120,7 @@ export const sharedData: SharedData = {
       name: 'EYECON API',
       category: 'Eye Photo Screening API',
       year: '2024',
-      layout: 'split',
+      layout: 'wide',
       repoUrl: 'https://github.com/EYECON-Capstone',
       stack: ['Node.js', 'Express.js', 'TensorFlow.js', 'Google Cloud Run', 'Docker'],
       diagram: {
