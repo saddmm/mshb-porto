@@ -13,7 +13,7 @@ export const sharedData: SharedData = {
     githubUrl: 'https://github.com/saddmm',
     linkedinUser: 'saddmm',
     linkedinUrl: 'https://linkedin.com/in/saddmm',
-    cvUrl: 'https://drive.google.com/file/d/1sk4qSQb4lak1Ixl0CjRDJoxGf9CnWtaI/view?usp=drivesdk',
+    cvUrl: '/cv-saddam-id.pdf',
   },
   education: {
     degree: 'S1 Informatika',
@@ -66,8 +66,32 @@ export const sharedData: SharedData = {
       },
     },
     {
-      id: 'chatbot-academic',
+      id: 'bus-tracker',
       num: '02',
+      name: 'Bus Tracker',
+      category: 'Real-Time Transit Telemetry & GraphQL Backend',
+      year: '2025',
+      layout: 'wide',
+      stack: ['TypeScript', 'Express.js', 'GraphQL Yoga', 'TypeGraphQL', 'Apache Kafka', 'Redis', 'TypeORM (MySQL)', 'Traccar'],
+      diagram: {
+        width: 900,
+        height: 200,
+        nodes: [
+          { id: 'traccar', x: 12, y: 66, w: 160, h: 68 },
+          { id: 'kafka', x: 256, y: 66, w: 156, h: 68 },
+          { id: 'worker', x: 496, y: 66, w: 168, h: 68 },
+          { id: 'graphql', x: 748, y: 66, w: 140, h: 68 },
+        ],
+        edges: [
+          { from: 'traccar', to: 'kafka', style: 'solid' },
+          { from: 'kafka', to: 'worker', style: 'solid' },
+          { from: 'worker', to: 'graphql', style: 'solid' },
+        ],
+      },
+    },
+    {
+      id: 'chatbot-academic',
+      num: '03',
       name: 'Chatbot Academic',
       category: 'Campus Q&A Assistant & Local AI',
       year: '2025',
@@ -92,7 +116,7 @@ export const sharedData: SharedData = {
     },
     {
       id: 'posyandu-api-service',
-      num: '03',
+      num: '04',
       name: 'Posyandu API Service',
       category: 'Public Health Backend & Child Growth Calculator',
       year: '2024',
@@ -116,7 +140,7 @@ export const sharedData: SharedData = {
     },
     {
       id: 'eyecon-api',
-      num: '04',
+      num: '05',
       name: 'EYECON API',
       category: 'Eye Photo Screening API',
       year: '2024',

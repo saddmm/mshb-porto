@@ -10,6 +10,7 @@ interface Props {
 }
 
 const { locale, text, shared } = Astro.props;
+const cvUrl = text.nav.cvUrl ?? shared.person.cvUrl;
 
 const navItems = [
   { num: '01', id: 'about',        label: text.nav.about },
@@ -45,8 +46,8 @@ const navItems = [
       <LangSwitch currentLocale={locale} />
       <ThemeToggle text={text} />
 
-      {shared.person.cvUrl ? (
-        <a href={shared.person.cvUrl} target="_blank" rel="noopener noreferrer"
+      {cvUrl ? (
+        <a href={cvUrl} target="_blank" rel="noopener noreferrer"
            class="btn btn-outline nav-btn">
           {text.nav.cv}
         </a>
@@ -84,8 +85,8 @@ const navItems = [
           <a href={`mailto:${shared.person.email}`} class="btn btn-solid drawer-action">
             {text.nav.hireMe}
           </a>
-          {shared.person.cvUrl ? (
-            <a href={shared.person.cvUrl} target="_blank" rel="noopener noreferrer"
+          {cvUrl ? (
+            <a href={cvUrl} target="_blank" rel="noopener noreferrer"
                class="btn btn-outline drawer-action">
               {text.nav.cv}
             </a>

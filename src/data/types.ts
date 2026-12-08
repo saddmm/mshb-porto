@@ -132,6 +132,7 @@ export interface SiteText {
     contact: string;
     hireMe: string;
     cv: string;
+    cvUrl?: string;
     cvUnavailable: string;
     menuOpen: string;
     menuClose: string;

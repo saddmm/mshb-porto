@@ -7,6 +7,7 @@ interface Props {
 }
 
 const { text, shared } = Astro.props;
+const cvUrl = text.nav.cvUrl ?? shared.person.cvUrl;
 ---
 
 <section id="contact" class="contact-section" data-surface="deep" aria-labelledby="contact-title">
@@ -88,8 +89,8 @@ const { text, shared } = Astro.props;
           <span class="head-status">{text.contact.labels.cvStatus}</span>
         </div>
         <div class="card-body">
-          {shared.person.cvUrl ? (
-            <a href={shared.person.cvUrl} target="_blank" rel="noopener noreferrer" class="contact-link">
+          {cvUrl ? (
+            <a href={cvUrl} target="_blank" rel="noopener noreferrer" class="contact-link">
               {text.contact.labels.cvAction}
             </a>
           ) : (

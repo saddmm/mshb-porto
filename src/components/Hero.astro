@@ -7,6 +7,7 @@ interface Props {
 }
 
 const { text, shared } = Astro.props;
+const cvUrl = text.nav.cvUrl ?? shared.person.cvUrl;
 ---
 
 <section id="hero" class="hero-section" data-surface="dark" aria-labelledby="hero-title">
@@ -57,9 +58,9 @@ const { text, shared } = Astro.props;
         <!-- CTA -->
         <div class="hero-cta">
           <a href="#case-studies" class="btn btn-solid hero-btn">{text.hero.btnExplore}</a>
-          {shared.person.cvUrl && (
+          {cvUrl && (
             <a
-              href={shared.person.cvUrl}
+              href={cvUrl}
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-outline hero-btn"
