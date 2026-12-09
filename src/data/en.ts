@@ -1,4 +1,5 @@
 import type { SiteText } from './types';
+import { resolveCvUrl } from './env';
 
 export const enText: SiteText = {
   meta: {
@@ -17,7 +18,7 @@ export const enText: SiteText = {
     contact: 'Contact',
     hireMe: 'HIRE ME',
     cv: 'DOWNLOAD CV',
-    cvUrl: '/cv-saddam-en.pdf',
+    cvUrl: resolveCvUrl(import.meta.env.PUBLIC_CV_URL_EN, '/cv-saddam-en.pdf'),
     cvUnavailable: 'CV NOT PUBLISHED',
     menuOpen: 'OPEN MENU',
     menuClose: 'CLOSE MENU',

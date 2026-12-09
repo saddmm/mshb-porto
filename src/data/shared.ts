@@ -1,4 +1,5 @@
 import type { SharedData } from './types';
+import { resolveCvUrl } from './env';
 
 export const sharedData: SharedData = {
   person: {
@@ -13,7 +14,7 @@ export const sharedData: SharedData = {
     githubUrl: 'https://github.com/saddmm',
     linkedinUser: 'saddmm',
     linkedinUrl: 'https://linkedin.com/in/saddmm',
-    cvUrl: '/cv-saddam-id.pdf',
+    cvUrl: resolveCvUrl(import.meta.env.PUBLIC_CV_URL_ID, '/cv-saddam-id.pdf'),
   },
   education: {
     degree: 'S1 Informatika',
