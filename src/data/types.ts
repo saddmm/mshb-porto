@@ -46,6 +46,25 @@ export interface DiagramData {
   edges: DiagramEdge[];
 }
 
+export interface ScreenshotGeometry {
+  id: string;
+  src: string;
+}
+
+export interface ScreenshotText {
+  title: string;
+  alt: string;
+  caption?: string;
+}
+
+export interface ScreenshotData {
+  id: string;
+  src: string;
+  title: string;
+  alt: string;
+  caption?: string;
+}
+
 export interface CaseStudyShared {
   id: string;
   num: string;
@@ -57,6 +76,7 @@ export interface CaseStudyShared {
   liveUrl?: string;
   stack: string[];
   diagram: DiagramGeometry;
+  screenshots?: ScreenshotGeometry[];
 }
 
 export interface CaseStudyText {
@@ -65,6 +85,7 @@ export interface CaseStudyText {
   engineeringApproach: string;
   keyImplementation: string[];
   diagram: DiagramText;
+  screenshots?: Record<string, ScreenshotText>;
 }
 
 export interface ExperienceShared {
@@ -187,6 +208,8 @@ export interface SiteText {
       architecture: string;
       implementation: string;
       stack: string;
+      screenshots: string;
+      openImage: string;
       repoLink: string;
       liveLink: string;
       diagramPrefix: string;

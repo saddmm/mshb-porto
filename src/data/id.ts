@@ -102,6 +102,8 @@ export const idText: SiteText = {
       architecture: '03 // Arsitektur Sistem',
       implementation: '04 // Implementasi Utama',
       stack: '05 // Teknologi yang Digunakan',
+      screenshots: '06 // Pratinjau Antarmuka',
+      openImage: 'BUKA FULL',
       repoLink: 'REPOSITORY',
       liveLink: 'BUKA SISTEM',
       diagramPrefix: 'ALUR',
@@ -132,6 +134,23 @@ export const idText: SiteText = {
             'pos->api': 'Checkout + SSE',
             'customer->api': 'Booking / Status',
             'api->db': 'RLS Tenant Tx',
+          },
+        },
+        screenshots: {
+          pos: {
+            title: 'Terminal Kasir POS',
+            alt: 'Antarmuka Terminal Kasir ModuPOS dengan keranjang, penugasan pekerja, dan total tagihan',
+            caption: 'Kasir cepat tablet landscape & penugasan pekerja per layanan',
+          },
+          kanban: {
+            title: 'Antrean Work Order',
+            alt: 'Papan Kanban Work Order ModuPOS dengan status antri, sedang dikerjakan, dan siap bayar',
+            caption: 'Papan antrean status servis (Antri, Dikerjakan, Siap Bayar)',
+          },
+          admin: {
+            title: 'Dasbor Operasional Owner',
+            alt: 'Dasbor Admin ModuPOS menampilkan estimasi laba bersih, omzet, beban komisi, dan shift aktif',
+            caption: 'Ringkasan laba bersih, beban komisi staf, dan shift kasir aktif',
           },
         },
       },

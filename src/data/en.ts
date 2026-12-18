@@ -100,6 +100,8 @@ export const enText: SiteText = {
       architecture: '03 // System Architecture',
       implementation: '04 // Key Implementations',
       stack: '05 // Technology Stack',
+      screenshots: '06 // Interface Previews',
+      openImage: 'FULL VIEW',
       repoLink: 'REPOSITORY',
       liveLink: 'LIVE SYSTEM',
       diagramPrefix: 'FLOW',
@@ -130,6 +132,23 @@ export const enText: SiteText = {
             'pos->api': 'Checkout + SSE',
             'customer->api': 'Booking / Status',
             'api->db': 'RLS Tenant Tx',
+          },
+        },
+        screenshots: {
+          pos: {
+            title: 'POS Cashier Terminal',
+            alt: 'ModuPOS Cashier Terminal showing cart items, worker assignment, and checkout total',
+            caption: 'Tablet-first fast checkout with per-service worker assignment',
+          },
+          kanban: {
+            title: 'Work Order Kanban',
+            alt: 'ModuPOS Work Order Kanban board showing queued, in-progress, and ready-to-pay tickets',
+            caption: 'Live service queue across queued, active, and ready-to-pay stages',
+          },
+          admin: {
+            title: 'Owner Operations Dashboard',
+            alt: 'ModuPOS Admin Dashboard displaying estimated net profit, revenue, commission cost, and active shift',
+            caption: 'Daily net profit estimate, commission cost, and active shift status',
           },
         },
       },

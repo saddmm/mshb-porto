@@ -1,6 +1,6 @@
 ---
 import type { CaseStudyShared, CaseStudyText } from '@data/types';
-import { buildDiagramData } from '@data/index';
+import { buildDiagramData, buildScreenshotsData } from '@data/index';
 import ArchDiagram from './ArchDiagram.astro';
 
 interface Props {
@@ -13,6 +13,8 @@ interface Props {
     architecture: string;
     implementation: string;
     stack: string;
+    screenshots: string;
+    openImage: string;
     repoLink: string;
     liveLink: string;
     diagramPrefix: string;
@@ -22,6 +24,7 @@ interface Props {
 const { study, studyText, surface = 'dark', labels } = Astro.props;
 const inverted = surface === 'deep';
 const diagramData = buildDiagramData(study.diagram, studyText.diagram);
+const screenshots = buildScreenshotsData(study.screenshots, studyText.screenshots);
 ---
 
 <article
@@ -173,6 +176,50 @@ const diagramData = buildDiagramData(study.diagram, studyText.diagram);
       </div>
     )}
 
+    <!-- Screenshots (optional, e.g. ModuPOS UI previews) -->
+    {screenshots.length > 0 && (
+      <div class="screens-block">
+        <h4 class="prose-label mono">{labels.screenshots}</h4>
+        <div class="screens-grid">
+          {screenshots.map((shot, idx) => (
+            <figure class="screen-card">
+              <div class="screen-head mono">
+                <span class="screen-title">
+                  <span class="screen-idx">{String(idx + 1).padStart(2, '0')}</span>
+                  {shot.title}
+                </span>
+                <a
+                  href={shot.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="screen-link"
+                  aria-label={`${labels.openImage}: ${shot.title}`}
+                >
+                  {labels.openImage} ↗
+                </a>
+              </div>
+              <a
+                href={shot.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="screen-media"
+              >
+                <img
+                  src={shot.src}
+                  alt={shot.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              {shot.caption && (
+                <figcaption class="screen-cap">{shot.caption}</figcaption>
+              )}
+            </figure>
+          ))}
+        </div>
+      </div>
+    )}
+
   </div>
 </article>
 
@@ -285,6 +332,109 @@ const diagramData = buildDiagramData(study.diagram, studyText.diagram);
     .tag:hover { background: var(--vermilion); color: var(--ink); border-color: var(--vermilion); }
   }
 
+  /* Screenshots */
+  .screens-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .screens-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .screen-card {
+    margin: 0;
+    border: 1px solid var(--line);
+    background: var(--bg-panel);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: border-color var(--t-hover);
+  }
+
+  @media (hover: hover) {
+    .screen-card:hover {
+      border-color: var(--vermilion);
+    }
+  }
+
+  .screen-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-head);
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+  }
+
+  .screen-title {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--fg);
+    font-weight: 700;
+    text-transform: uppercase;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .screen-idx {
+    color: var(--vermilion);
+  }
+
+  .screen-link {
+    color: var(--fg-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color var(--t-hover);
+  }
+
+  @media (hover: hover) {
+    .screen-link:hover {
+      color: var(--vermilion);
+    }
+  }
+
+  .screen-media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-lift);
+  }
+
+  .screen-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform var(--t-slow);
+  }
+
+  @media (hover: hover) {
+    .screen-card:hover .screen-media img {
+      transform: scale(1.02);
+    }
+  }
+
+  .screen-cap {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--fg-muted);
+  }
+
   /* Big index */
   .big-index {
     font-size: 8rem;
@@ -326,10 +476,11 @@ const diagramData = buildDiagramData(study.diagram, studyText.diagram);
   .inv-diagram { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
 
   @media (max-width: 768px) {
-    .split-grid  { grid-template-columns: 1fr; }
-    .split-aside { display: none; }
-    .wide-cols   { grid-template-columns: 1fr; }
-    .inv-grid    { grid-template-columns: 1fr; }
-    .inv-diagram { order: -1; }
+    .split-grid   { grid-template-columns: 1fr; }
+    .split-aside  { display: none; }
+    .wide-cols    { grid-template-columns: 1fr; }
+    .inv-grid     { grid-template-columns: 1fr; }
+    .inv-diagram  { order: -1; }
+    .screens-grid { grid-template-columns: 1fr; }
   }
 </style>

@@ -48,6 +48,11 @@ export const sharedData: SharedData = {
       layout: 'wide',
       liveUrl: 'https://modupos.my.id',
       stack: ['Go (Fiber v3)', 'PostgreSQL (RLS)', 'sqlc', 'React', 'TypeScript', 'Tailwind CSS', 'SSE', 'Cloudflare Tunnel'],
+      screenshots: [
+        { id: 'pos', src: '/projects/modupos/pos-terminal.png' },
+        { id: 'kanban', src: '/projects/modupos/work-order-queue.png' },
+        { id: 'admin', src: '/projects/modupos/admin-dashboard.png' },
+      ],
       diagram: {
         width: 880,
         height: 260,

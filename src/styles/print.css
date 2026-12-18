@@ -43,7 +43,8 @@
   .mobile-drawer,
   .lang-switch,
   .theme-toggle,
-  .btn-copy {
+  .btn-copy,
+  .screen-link {
     display: none !important;
   }
 
@@ -175,7 +176,9 @@
   .comm-card,
   .arch-diagram,
   .prose-block,
-  .stack-panel {
+  .stack-panel,
+  .screens-block,
+  .screen-card {
     break-inside: avoid;
     page-break-inside: avoid;
   }
